@@ -1,5 +1,19 @@
 (()=>{'use strict';const $=id=>document.getElementById(id),key='circuit-shift-language-v1';let lang=(navigator.language||'ja').startsWith('ja')?'ja':'en';try{const l=localStorage.getItem(key);if(['ja','en'].includes(l))lang=l}catch(e){}
-const pairs=`続きから遊ぶ|Continue
+const pairs=`◇をタップして接続先を変更|Tap ◇ to change source
+容量超過を解消|Resolve overload
+◇は隣接する電源から受電可能。装置の向きとSの分岐を合わせ、供給量以内に消費量を収めます。|Shared devices accept adjacent sources. Align the devices and S branches, and keep demand within supply.
+次の問題へ →|Next puzzle →
+ガイドで示されたパネルを操作してください。|Follow the highlighted tile.
+光るパネルをタップ|Tap the highlighted tile
+空きマス方向へスワイプ|Swipe into the empty cell
+Sをタップして経路を切替|Tap S to change routes
+矢印をタップして向きを変更|Tap the arrow to change direction
+C 電力|C power
+Sは経路を切り替えます。|S switches routes.
+◇は隣接経路のどの電源でも受電可能。|◇ accepts power from any adjacent route.
+3×3〜5×5・電力配分|3×3–5×5 · Capacity
+ショート発生！ 電源を分離しよう。|Short circuit! Separate sources.
+続きから遊ぶ|Continue
 デイリーチャレンジ|Daily Challenge
 ステージ選択|Stage Select
 無限モード|Endless
