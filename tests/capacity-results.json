@@ -1,0 +1,409 @@
+{
+  "fixed": 50,
+  "generated": 300,
+  "uniqueAssignmentStages": 44,
+  "unchangedOtherStages": 350,
+  "unchangedPriorDaily": 3,
+  "stats": [
+    {
+      "stage": 1,
+      "size": 3,
+      "sources": 2,
+      "devices": 2,
+      "cost": 3,
+      "assignments": 1
+    },
+    {
+      "stage": 2,
+      "size": 4,
+      "sources": 2,
+      "devices": 2,
+      "cost": 3,
+      "assignments": 1
+    },
+    {
+      "stage": 3,
+      "size": 4,
+      "sources": 2,
+      "devices": 2,
+      "cost": 3,
+      "assignments": 1
+    },
+    {
+      "stage": 4,
+      "size": 4,
+      "sources": 2,
+      "devices": 2,
+      "cost": 3,
+      "assignments": 1
+    },
+    {
+      "stage": 5,
+      "size": 4,
+      "sources": 2,
+      "devices": 2,
+      "cost": 3,
+      "assignments": 1
+    },
+    {
+      "stage": 6,
+      "size": 4,
+      "sources": 2,
+      "devices": 2,
+      "cost": 6,
+      "assignments": 1
+    },
+    {
+      "stage": 7,
+      "size": 4,
+      "sources": 2,
+      "devices": 2,
+      "cost": 6,
+      "assignments": 1
+    },
+    {
+      "stage": 8,
+      "size": 4,
+      "sources": 2,
+      "devices": 2,
+      "cost": 6,
+      "assignments": 1
+    },
+    {
+      "stage": 9,
+      "size": 4,
+      "sources": 2,
+      "devices": 2,
+      "cost": 6,
+      "assignments": 1
+    },
+    {
+      "stage": 10,
+      "size": 4,
+      "sources": 2,
+      "devices": 2,
+      "cost": 6,
+      "assignments": 1
+    },
+    {
+      "stage": 11,
+      "size": 4,
+      "sources": 2,
+      "devices": 3,
+      "cost": 7,
+      "assignments": 1
+    },
+    {
+      "stage": 12,
+      "size": 4,
+      "sources": 2,
+      "devices": 3,
+      "cost": 7,
+      "assignments": 1
+    },
+    {
+      "stage": 13,
+      "size": 4,
+      "sources": 2,
+      "devices": 3,
+      "cost": 7,
+      "assignments": 1
+    },
+    {
+      "stage": 14,
+      "size": 4,
+      "sources": 2,
+      "devices": 3,
+      "cost": 8,
+      "assignments": 1
+    },
+    {
+      "stage": 15,
+      "size": 4,
+      "sources": 2,
+      "devices": 3,
+      "cost": 8,
+      "assignments": 1
+    },
+    {
+      "stage": 16,
+      "size": 4,
+      "sources": 2,
+      "devices": 3,
+      "cost": 8,
+      "assignments": 1
+    },
+    {
+      "stage": 17,
+      "size": 4,
+      "sources": 2,
+      "devices": 3,
+      "cost": 8,
+      "assignments": 1
+    },
+    {
+      "stage": 18,
+      "size": 4,
+      "sources": 2,
+      "devices": 3,
+      "cost": 8,
+      "assignments": 1
+    },
+    {
+      "stage": 19,
+      "size": 4,
+      "sources": 2,
+      "devices": 3,
+      "cost": 8,
+      "assignments": 1
+    },
+    {
+      "stage": 20,
+      "size": 4,
+      "sources": 2,
+      "devices": 3,
+      "cost": 8,
+      "assignments": 1
+    },
+    {
+      "stage": 21,
+      "size": 5,
+      "sources": 2,
+      "devices": 4,
+      "cost": 8,
+      "assignments": 1
+    },
+    {
+      "stage": 22,
+      "size": 5,
+      "sources": 2,
+      "devices": 4,
+      "cost": 8,
+      "assignments": 1
+    },
+    {
+      "stage": 23,
+      "size": 5,
+      "sources": 2,
+      "devices": 4,
+      "cost": 8,
+      "assignments": 1
+    },
+    {
+      "stage": 24,
+      "size": 5,
+      "sources": 2,
+      "devices": 4,
+      "cost": 9,
+      "assignments": 1
+    },
+    {
+      "stage": 25,
+      "size": 5,
+      "sources": 2,
+      "devices": 4,
+      "cost": 9,
+      "assignments": 1
+    },
+    {
+      "stage": 26,
+      "size": 5,
+      "sources": 2,
+      "devices": 4,
+      "cost": 9,
+      "assignments": 1
+    },
+    {
+      "stage": 27,
+      "size": 5,
+      "sources": 2,
+      "devices": 4,
+      "cost": 9,
+      "assignments": 1
+    },
+    {
+      "stage": 28,
+      "size": 5,
+      "sources": 2,
+      "devices": 4,
+      "cost": 9,
+      "assignments": 1
+    },
+    {
+      "stage": 29,
+      "size": 5,
+      "sources": 2,
+      "devices": 4,
+      "cost": 9,
+      "assignments": 1
+    },
+    {
+      "stage": 30,
+      "size": 5,
+      "sources": 2,
+      "devices": 4,
+      "cost": 9,
+      "assignments": 1
+    },
+    {
+      "stage": 31,
+      "size": 5,
+      "sources": 3,
+      "devices": 6,
+      "cost": 9,
+      "assignments": 1
+    },
+    {
+      "stage": 32,
+      "size": 5,
+      "sources": 3,
+      "devices": 6,
+      "cost": 9,
+      "assignments": 1
+    },
+    {
+      "stage": 33,
+      "size": 5,
+      "sources": 3,
+      "devices": 6,
+      "cost": 10,
+      "assignments": 1
+    },
+    {
+      "stage": 34,
+      "size": 5,
+      "sources": 3,
+      "devices": 6,
+      "cost": 10,
+      "assignments": 1
+    },
+    {
+      "stage": 35,
+      "size": 5,
+      "sources": 3,
+      "devices": 6,
+      "cost": 11,
+      "assignments": 1
+    },
+    {
+      "stage": 36,
+      "size": 5,
+      "sources": 3,
+      "devices": 6,
+      "cost": 11,
+      "assignments": 2
+    },
+    {
+      "stage": 37,
+      "size": 5,
+      "sources": 3,
+      "devices": 6,
+      "cost": 12,
+      "assignments": 1
+    },
+    {
+      "stage": 38,
+      "size": 5,
+      "sources": 3,
+      "devices": 6,
+      "cost": 13,
+      "assignments": 1
+    },
+    {
+      "stage": 39,
+      "size": 5,
+      "sources": 3,
+      "devices": 6,
+      "cost": 14,
+      "assignments": 1
+    },
+    {
+      "stage": 40,
+      "size": 5,
+      "sources": 3,
+      "devices": 6,
+      "cost": 16,
+      "assignments": 1
+    },
+    {
+      "stage": 41,
+      "size": 5,
+      "sources": 3,
+      "devices": 8,
+      "cost": 16,
+      "assignments": 1
+    },
+    {
+      "stage": 42,
+      "size": 5,
+      "sources": 3,
+      "devices": 8,
+      "cost": 16,
+      "assignments": 1
+    },
+    {
+      "stage": 43,
+      "size": 5,
+      "sources": 3,
+      "devices": 8,
+      "cost": 16,
+      "assignments": 2
+    },
+    {
+      "stage": 44,
+      "size": 5,
+      "sources": 3,
+      "devices": 8,
+      "cost": 16,
+      "assignments": 2
+    },
+    {
+      "stage": 45,
+      "size": 5,
+      "sources": 3,
+      "devices": 8,
+      "cost": 17,
+      "assignments": 1
+    },
+    {
+      "stage": 46,
+      "size": 5,
+      "sources": 3,
+      "devices": 8,
+      "cost": 18,
+      "assignments": 1
+    },
+    {
+      "stage": 47,
+      "size": 5,
+      "sources": 3,
+      "devices": 8,
+      "cost": 18,
+      "assignments": 2
+    },
+    {
+      "stage": 48,
+      "size": 5,
+      "sources": 3,
+      "devices": 8,
+      "cost": 18,
+      "assignments": 1
+    },
+    {
+      "stage": 49,
+      "size": 5,
+      "sources": 3,
+      "devices": 8,
+      "cost": 19,
+      "assignments": 2
+    },
+    {
+      "stage": 50,
+      "size": 5,
+      "sources": 3,
+      "devices": 8,
+      "cost": 19,
+      "assignments": 2
+    }
+  ]
+}

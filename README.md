@@ -1,23 +1,23 @@
-# Circuit Shift Ver.0.7 — Product Design & UX
+# Circuit Shift Ver.0.7.1 — Gameplay & Onboarding
 
-## Release changes
-- Compact game HUD, top undo/reset/hint/next controls, adaptive square board, short rules and symbols below it. Detailed guide and settings open on demand. Endless mode selector is now a compact select. Version is in Settings. Removed prototype and time-limit advertising text; no time limit was added.
-- Home menu layout simplified. Japanese/English switch with device-language default. Translation dictionary is in `ux.js`; proofreading and full localization coverage remain release tasks.
-- Optional enhanced identification: B endpoints become squares, B wires dashed, A/B labels retained, fault outline. Does not guarantee formal color-vision accessibility compliance.
-- Per-mode first-visit guide/skip; guide shows an actual next-move hint on the existing puzzle. Not a separate mandatory tutorial campaign.
-- Local JSON backup export and restore. Validates records, board history, settings and known keys; confirms replacement, attempts rollback on storage write failure. Restore replaces current data, so export current progress first. No cloud sync or account registration.
+## Changes
+- Clear panel: prominent Next button for campaign, daily and endless; last fixed stage goes to selection, third daily returns to daily list. Retry and selection remain available.
+- All eight fixed stage 01 boards now use automatic step-by-step hints until the actual engine reports a win. Correct rotation/switch/swipe is required; other actions are ignored, without penalty. Undo/reset/resume recalculate the hint. Replay stage 01 to revisit the guide. Stage 02 onward is normal play. Seven existing stage 01 boards are retained, so the MASTER solution does not necessarily require every kind of move.
+- Remove backup export/import UI and implementation; ordinary local save remains. No account or cloud backup.
+- Replace all 50 CAPACITY campaign boards and endless generation. v2 has two or three separate backbones and shared load devices; orient each device and align S branches to keep each source within capacity. Board sizes 3–5, 2–3 sources, 2–8 devices, 3–19 exact target taps across campaign. 44/50 have a unique feasible load assignment; six have 2–3 assignments. The topology uses a family of backbone layouts (rotated/reflected, different loads/branches), not arbitrary circuit graphs. Human difficulty has not yet been evaluated.
+- 350 non-CAPACITY fixed boards are unchanged. Legacy CAPACITY generator retained internally only for old daily compatibility and regression tests. Daily v2 for CAPACITY begins 2026-12-10 JST; prior dates retain old generation. Other daily modes unchanged.
+- Preserve one-screen portrait layout, Japanese/English, enhanced identification, settings, six themes, 30 achievements, PWA cache version 0.7.1.
 
-## Compatibility
-`engine.js`, `stages.js`, and `rewards.js` are byte-identical to v0.6. All original save keys retained. New UX key `circuit-shift-ux-v1` and language key `circuit-shift-language-v1`. Fixed stage IDs, daily date keys, and reward IDs unchanged. PWA cache revision 0.7 includes `ux.js`. No new dependencies.
+## Save migration
+On first launch, remove only obsolete CAPACITY fixed records and current CAPACITY fixed/endless slots, and reset a CAPACITY resume pointer to fixed 01. Record `capacityRevision:2` to avoid resetting later progress. Other fixed/endless/daily records and settings remain. Earned achievements and all themes eligible before migration are preserved (persistent `themeEarned`); total stars/cleared count can decrease. No JSON export/import. Clearing device storage can erase saves. Do not delete the PWA to update.
+
+## Test results (this build)
+- `node tests/engine.test.cjs`: legacy engine 2,000 generated puzzles, random operations/undo, directed/short checks and 20 brute-force comparisons.
+- `node tests/campaign.test.cjs`: 400/400 fixed boards solvable, deterministic, no initial-board duplicates under rotation/reflection per mode. Exact targets on 300; 100 slide boards reference targets.
+- `node tests/rewards.test.cjs`: 360/360 daily puzzles over 120 days; deterministic, JST boundary, rewards metadata.
+- `BASELINE_DIR=/path/to/v07 node tests/capacity.test.cjs`: 50 fixed and 300 generated CAPACITY v2 boards solved, 350 other boards and all three 2026-12-09 daily boards identical to v0.7. Without BASELINE_DIR it skips baseline comparison. Test results JSON included.
+- `python tests/ux-browser.py`: Chromium portrait, simulated local storage. All 8 guided stages cleared and next button tapped; wrong tap ignored, touch swipe in SHIFT/MASTER; stage 02 unguided; CAPACITY 50 solved and returns to selection; daily/endless popup next; migration, reward/theme preservation and idempotence, English guide, backup controls absent, no uncaught JS errors. CAPACITY 01 and MASTER 01 fit with legend at all 7 tested sizes; CAPACITY 50 at three tested sizes.
+- Legacy comprehensive campaign-browser.py, rewards-browser.py and browser-test.py are retained for additional verification; not rerun in this build. Actual iPhone/PWA update, offline restart, safe areas, audio/haptics, human difficulty and full language/accessibility QA remain unverified. Browser screenshots are not real iPhone screenshots.
 
 ## Publish
-Create `development/v0.7` from main. Upload the contents of this directory (not the directory itself), including `ux.js` and `.nojekyll` if possible. Commit to development/v0.7, review PR into main, merge. Confirm Pages deployment, then open the same URL. Never delete the installed PWA or clear Safari data just to update.
-
-## Tests performed
-- `node tests/engine.test.cjs`: 2,000 generated puzzles; `node tests/campaign.test.cjs`: 400 fixed puzzles; `node tests/rewards.test.cjs`: 360 daily puzzles (120 days).
-- Campaign and rewards browser suites passed after UI adaptation (Chromium injected HTML and mocked localStorage); final minor heading/home layout changes are covered by targeted UX smoke test where applicable. Legacy browser-test.py suite did not complete within execution limit; do not treat it as passed.
-- `python tests/ux-browser.py`: fixed MASTER portrait 375×667, 390×844, 393×852, 402×874, 430×932, 440×956, 320×750; legend and board fit without document scroll in tested configurations. Guided hint, language switch, enhanced identification, backup serialization, invalid-file rejection, mock storage restoration passed. File download/reload boundary mocked due to environment limitations. Browser screenshots are not iPhone screenshots.
-- Actual PWA update/offline reload, iPhone safe area/large text/landscape, actual iOS JSON download/import, full localization and accessibility QA, actual performance benchmarking remain unverified. Small screens may scroll rather than make tiles unusably small.
-
-## Device acceptance
-Confirm Settings shows VER 0.7. Check fixed/endless/daily and especially MASTER/CAPACITY on iPhone; rules and symbols should fit without scroll on ordinary portrait screens. Verify prior records, gestures, settings, English, enhanced identification, guide/skip, export and restore with disposable test data, offline launch. Keep an exported backup before any restore.
+Create `development/v0.7.1` from main. Verify branch name before upload. Upload the directory contents, not the folder itself; new `capacity.js` is required. Include all scripts, manifest, icons, README, AGENTS, tests and `.nojekyll` if available. Commit, review PR to main, merge, confirm Pages deployment. Use the same URL and home screen icon. Settings shows VER 0.7.1. If old version is cached, use update or close/reopen; never clear storage for routine update.

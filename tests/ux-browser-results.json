@@ -1,78 +1,151 @@
 {
-  "layout": [
+  "migration": "passed",
+  "layout_5": [
+    [
+      375,
+      667,
+      289
+    ],
+    [
+      390,
+      844,
+      366
+    ],
+    [
+      393,
+      852,
+      369
+    ],
+    [
+      402,
+      874,
+      378
+    ],
+    [
+      430,
+      932,
+      406
+    ],
+    [
+      440,
+      956,
+      416
+    ],
+    [
+      320,
+      750,
+      296
+    ]
+  ],
+  "layout_7": [
+    [
+      375,
+      667,
+      289
+    ],
+    [
+      390,
+      844,
+      366
+    ],
+    [
+      393,
+      852,
+      369
+    ],
+    [
+      402,
+      874,
+      378
+    ],
+    [
+      430,
+      932,
+      406
+    ],
+    [
+      440,
+      956,
+      416
+    ],
+    [
+      320,
+      750,
+      296
+    ]
+  ],
+  "tutorials": [
     {
-      "size": [
-        375,
-        667
+      "mode": 0,
+      "moves": 3,
+      "inputs": [
+        "tap"
       ],
-      "bottom": 656.890625,
-      "board": 282,
-      "scroll": 667,
-      "width": 375
+      "nextStage": true
     },
     {
-      "size": [
-        390,
-        844
+      "mode": 1,
+      "moves": 9,
+      "inputs": [
+        "tap"
       ],
-      "bottom": 748.71875,
-      "board": 366,
-      "scroll": 844,
-      "width": 390
+      "nextStage": true
     },
     {
-      "size": [
-        393,
-        852
+      "mode": 2,
+      "moves": 8,
+      "inputs": [
+        "tap"
       ],
-      "bottom": 751.6875,
-      "board": 369,
-      "scroll": 852,
-      "width": 393
+      "nextStage": true
     },
     {
-      "size": [
-        402,
-        874
+      "mode": 3,
+      "moves": 15,
+      "inputs": [
+        "tap"
       ],
-      "bottom": 760.75,
-      "board": 378,
-      "scroll": 874,
-      "width": 402
+      "nextStage": true
     },
     {
-      "size": [
-        430,
-        932
+      "mode": 4,
+      "moves": 8,
+      "inputs": [
+        "swipe",
+        "tap"
       ],
-      "bottom": 788.71875,
-      "board": 406,
-      "scroll": 932,
-      "width": 430
+      "nextStage": true
     },
     {
-      "size": [
-        440,
-        956
+      "mode": 5,
+      "moves": 3,
+      "inputs": [
+        "tap"
       ],
-      "bottom": 798.71875,
-      "board": 416,
-      "scroll": 956,
-      "width": 440
+      "nextStage": true
     },
     {
-      "size": [
-        320,
-        750
+      "mode": 6,
+      "moves": 10,
+      "inputs": [
+        "tap"
       ],
-      "bottom": 678.71875,
-      "board": 296,
-      "scroll": 750,
-      "width": 320
+      "nextStage": true
+    },
+    {
+      "mode": 7,
+      "moves": 21,
+      "inputs": [
+        "swipe",
+        "tap"
+      ],
+      "nextStage": true
     }
   ],
-  "guided_hint": "passed",
-  "language_and_identification": "passed",
-  "backup_export_restore_invalid_rejection": "passed",
+  "migration_idempotent": true,
+  "english_guide": true,
+  "capacity_50_and_finish": true,
+  "endless_popup": true,
+  "daily_popup": true,
   "errors": []
 }

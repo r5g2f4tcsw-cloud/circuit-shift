@@ -38,8 +38,8 @@
     "mode": "CAPACITY",
     "passed": 50,
     "exact": 50,
-    "firstCost": 1,
-    "lastCost": 10
+    "firstCost": 3,
+    "lastCost": 19
   },
   {
     "mode": "DIODE",
