@@ -5,6 +5,7 @@ root=Path(__file__).resolve().parents[1]
 html=(root/'index.html').read_text()
 html=html.replace('<script src="engine.js"></script>','<script>'+ (root/'engine.js').read_text()+'</script>').replace('<script src="stages.js"></script>','<script>'+ (root/'stages.js').read_text()+'</script>').replace('<script src="rewards.js"></script>','<script>'+ (root/'rewards.js').read_text()+'</script>').replace('<script src="app.js"></script>','<script>'+ (root/'app.js').read_text()+'</script>')
 html=html.replace('<script src="capacity.js"></script>','<script>'+ (root/'capacity.js').read_text()+'</script>')
+html=html.replace('<script src="beta.js"></script>','<script>'+(root/'beta.js').read_text()+'</script>')
 html=html.replace('<script src="ux.js"></script>','<script>'+ (root/'ux.js').read_text()+'</script>')
 # Environment blocks HTTP and file navigation. Inject actual app scripts in Chromium,
 # and emulate localStorage, retaining serialized values across reinitializations.

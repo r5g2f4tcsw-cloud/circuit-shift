@@ -1,15 +1,15 @@
 {
   "id": "./",
-  "name": "Circuit Shift",
-  "short_name": "Circuit Shift",
+  "name": "でんきむすび",
+  "short_name": "でんきむすび",
   "lang": "ja",
-  "description": "回路をつなぐロジックパズル",
+  "description": "回して、つないで、ひらめく。8種類の回路パズル。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#101923",
-  "theme_color": "#101923",
+  "background_color": "#F3EBDA",
+  "theme_color": "#F3EBDA",
   "icons": [
     {
       "src": "icon-192.png",

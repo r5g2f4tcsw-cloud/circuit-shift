@@ -1,0 +1,19 @@
+{
+  "mock_save_preserved": true,
+  "manifest_static": true,
+  "pwa_live_test": "blocked by browser sandbox; not verified",
+  "static_guide_motion_off": true,
+  "opt_in_metrics": {
+    "starts": 3,
+    "wins": 1,
+    "moves": 4,
+    "hint": 1,
+    "undo": 1,
+    "reset": 1,
+    "wrong": 0,
+    "leaves": 2
+  },
+  "feedback_output": true,
+  "opt_out_preserves_game": true,
+  "errors": []
+}
