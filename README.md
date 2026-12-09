@@ -1,23 +1,29 @@
-# Circuit Shift Ver.0.7.1 — Gameplay & Onboarding
+# でんきむすび Ver.0.7.2 — Branding & UX Update
 
-## Changes
-- Clear panel: prominent Next button for campaign, daily and endless; last fixed stage goes to selection, third daily returns to daily list. Retry and selection remain available.
-- All eight fixed stage 01 boards now use automatic step-by-step hints until the actual engine reports a win. Correct rotation/switch/swipe is required; other actions are ignored, without penalty. Undo/reset/resume recalculate the hint. Replay stage 01 to revisit the guide. Stage 02 onward is normal play. Seven existing stage 01 boards are retained, so the MASTER solution does not necessarily require every kind of move.
-- Remove backup export/import UI and implementation; ordinary local save remains. No account or cloud backup.
-- Replace all 50 CAPACITY campaign boards and endless generation. v2 has two or three separate backbones and shared load devices; orient each device and align S branches to keep each source within capacity. Board sizes 3–5, 2–3 sources, 2–8 devices, 3–19 exact target taps across campaign. 44/50 have a unique feasible load assignment; six have 2–3 assignments. The topology uses a family of backbone layouts (rotated/reflected, different loads/branches), not arbitrary circuit graphs. Human difficulty has not yet been evaluated.
-- 350 non-CAPACITY fixed boards are unchanged. Legacy CAPACITY generator retained internally only for old daily compatibility and regression tests. Daily v2 for CAPACITY begins 2026-12-10 JST; prior dates retain old generation. Other daily modes unchanged.
-- Preserve one-screen portrait layout, Japanese/English, enhanced identification, settings, six themes, 30 achievements, PWA cache version 0.7.1.
+旧 Circuit Shift。日本市場先行。英語表記 Denki Musubi。
 
-## Save migration
-On first launch, remove only obsolete CAPACITY fixed records and current CAPACITY fixed/endless slots, and reset a CAPACITY resume pointer to fixed 01. Record `capacityRevision:2` to avoid resetting later progress. Other fixed/endless/daily records and settings remain. Earned achievements and all themes eligible before migration are preserved (persistent `themeEarned`); total stars/cleared count can decrease. No JSON export/import. Clearing device storage can erase saves. Do not delete the PWA to update.
+## 変更
+- 新名称、和モダンのホーム（初期テーマ）、新しいタイル型アイコン、PWA名称とアイコン。既存の6テーマとゲーム盤面の配色を維持。
+- 日本語モード名と英語切替、ホーム・各一覧の見出しの日本語化。
+- 第1ステージのガイド：4px黄色枠、周囲の明暗、回転/切替/移動の矢印、移動先の枠、短い目的説明。アニメーションOFF・OSの動き低減設定でも静的に表示。
+- 設定→ゲームへのご意見・テスト記録。任意アンケートと明示同意後の端末内集計。ネット送信なし。回答・記録のコピーは利用者が自ら共有。コピー不能時はテキストを手動コピー。記録を消しても通常のセーブデータは消さない。
+- 集計は開始/クリア/操作/ヒント/戻す/リセット/誤操作/画面離脱、日付、モードと固定ステージ番号等。滞在時間は経過時間の概算（バックグラウンド時間を含む）。再開は新しい開始として集計。離脱は画面遷移によるもののみで、アプリ強制終了は含まない。日別利用記録は継続率の参考にするもので、ユーザー横断の自動集計なし。同意前・同意解除後は記録しない。
+- 問題生成4ファイル（engine.js / capacity.js / stages.js / rewards.js）は0.7.1と同一。従来の保存キーとmanifest id/scope/URLを維持。CAPACITY再リセットなし。バックアップ機能を再導入しない。
+- 更新キャッシュ0.7.2、新規 beta.js をプリキャッシュに追加。表示復帰時に更新確認。
 
-## Test results (this build)
-- `node tests/engine.test.cjs`: legacy engine 2,000 generated puzzles, random operations/undo, directed/short checks and 20 brute-force comparisons.
-- `node tests/campaign.test.cjs`: 400/400 fixed boards solvable, deterministic, no initial-board duplicates under rotation/reflection per mode. Exact targets on 300; 100 slide boards reference targets.
-- `node tests/rewards.test.cjs`: 360/360 daily puzzles over 120 days; deterministic, JST boundary, rewards metadata.
-- `BASELINE_DIR=/path/to/v07 node tests/capacity.test.cjs`: 50 fixed and 300 generated CAPACITY v2 boards solved, 350 other boards and all three 2026-12-09 daily boards identical to v0.7. Without BASELINE_DIR it skips baseline comparison. Test results JSON included.
-- `python tests/ux-browser.py`: Chromium portrait, simulated local storage. All 8 guided stages cleared and next button tapped; wrong tap ignored, touch swipe in SHIFT/MASTER; stage 02 unguided; CAPACITY 50 solved and returns to selection; daily/endless popup next; migration, reward/theme preservation and idempotence, English guide, backup controls absent, no uncaught JS errors. CAPACITY 01 and MASTER 01 fit with legend at all 7 tested sizes; CAPACITY 50 at three tested sizes.
-- Legacy comprehensive campaign-browser.py, rewards-browser.py and browser-test.py are retained for additional verification; not rerun in this build. Actual iPhone/PWA update, offline restart, safe areas, audio/haptics, human difficulty and full language/accessibility QA remain unverified. Browser screenshots are not real iPhone screenshots.
+## GitHub Pages更新
+1. mainから development/v0.7.2 を作成する。
+2. ZIPを解凍しフォルダの中身をアップロード。beta.js、新アイコン3サイズ（180/192/512）、index.html、manifest.webmanifest、sw.js、app.js、ux.js を含め全ファイルを更新する。隠しファイル .nojekyll も含める。
+3. Commit: Update to Denki Musubi Ver.0.7.2 - Branding & UX
+4. PR base main / compare development/v0.7.2。差分を確認しマージ。Actionsで最新Pagesの成功を確認。
+5. 同じURLを開き「最新版に更新」が出たら押す。設定 VER 0.7.2 を確認。iOS既存ホーム画面アイコンや名称の反映時期はOSに依存する。記録を維持するためアイコン削除やSafariのデータ消去をしない。
 
-## Publish
-Create `development/v0.7.1` from main. Verify branch name before upload. Upload the directory contents, not the folder itself; new `capacity.js` is required. Include all scripts, manifest, icons, README, AGENTS, tests and `.nojekyll` if available. Commit, review PR to main, merge, confirm Pages deployment. Use the same URL and home screen icon. Settings shows VER 0.7.1. If old version is cached, use update or close/reopen; never clear storage for routine update.
+## 検証（このリリース）
+- node tests/engine.test.cjs: 2000生成問題と追加エンジン検証 合格
+- node tests/campaign.test.cjs: 固定400問 合格
+- node tests/rewards.test.cjs: デイリー360問、実績・テーマ検証 合格
+- node tests/capacity.test.cjs: 新CAPACITY固定50問（固定400問に含まれる）＋生成300問 合格
+- python tests/ux-browser.py: Chromium模擬モバイル・保存環境。全8モードのガイド、誤操作、次ステージ、CAPACITY/Masterの7画面サイズ、英語、既存データ、デイリー/無限の次へを検証。
+- python tests/beta-pwa-browser.py: 模擬ストレージで0.7.1記録保持、同意と取り消し、操作集計、共有テキスト、動きOFF時の枠表示を検証。実際のPWA更新・オフライン再起動は環境のlocalhost通信制限（ERR_BLOCKED_BY_ADMINISTRATOR）で未検証。
+- 旧総合ブラウザテスト3本は今回未実行。iPhone/Safari、Android実機、クリップボード実操作、ホーム画面アイコン更新、外部ユーザーテストは未実施。英語の細かな翻訳と正式商標調査は公開前に確認する。
+- 外部テストは10〜20人・7日間を目安に、最初は説明せず操作してもらう。任意の回答を集約し、難易度・初回体験・再訪状況を評価する。自動送信・外部分析サービス・広告・課金は未導入。

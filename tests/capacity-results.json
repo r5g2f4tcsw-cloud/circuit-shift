@@ -2,8 +2,8 @@
   "fixed": 50,
   "generated": 300,
   "uniqueAssignmentStages": 44,
-  "unchangedOtherStages": 350,
-  "unchangedPriorDaily": 3,
+  "unchangedOtherStages": null,
+  "unchangedPriorDaily": null,
   "stats": [
     {
       "stage": 1,

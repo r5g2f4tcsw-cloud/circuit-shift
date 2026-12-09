@@ -2,7 +2,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 import json,base64
 root=Path(__file__).resolve().parents[1]; html=(root/'index.html').read_text()
-for f in ['engine.js','capacity.js','stages.js','rewards.js','app.js','ux.js']:html=html.replace(f'<script src="{f}"></script>','<script>'+ (root/f).read_text()+'</script>')
+for f in ['engine.js','capacity.js','stages.js','rewards.js','beta.js','app.js','ux.js']:html=html.replace(f'<script src="{f}"></script>','<script>'+ (root/f).read_text()+'</script>')
 html=html.replace('src="icon-192.png"','src="data:image/png;base64,'+base64.b64encode((root/'icon-192.png').read_bytes()).decode()+'"')
 P='circuit-shift-0.5-progress-v1'; results={};errors=[]
 with sync_playwright() as pw:
