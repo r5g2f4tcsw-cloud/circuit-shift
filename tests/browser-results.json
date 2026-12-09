@@ -2,42 +2,42 @@
   "modes": [
     {
       "mode": 0,
-      "hint_clear_steps": 10,
+      "hint_clear_steps": 12,
       "undo_reset_restore_mock_storage": "passed"
     },
     {
       "mode": 1,
-      "hint_clear_steps": 19,
+      "hint_clear_steps": 20,
       "undo_reset_restore_mock_storage": "passed"
     },
     {
       "mode": 2,
-      "hint_clear_steps": 24,
+      "hint_clear_steps": 16,
       "undo_reset_restore_mock_storage": "passed"
     },
     {
       "mode": 3,
-      "hint_clear_steps": 24,
+      "hint_clear_steps": 27,
       "undo_reset_restore_mock_storage": "passed"
     },
     {
       "mode": 4,
-      "hint_clear_steps": 11,
+      "hint_clear_steps": 14,
       "undo_reset_restore_mock_storage": "passed"
     },
     {
       "mode": 5,
-      "hint_clear_steps": 4,
+      "hint_clear_steps": 6,
       "undo_reset_restore_mock_storage": "passed"
     },
     {
       "mode": 6,
-      "hint_clear_steps": 21,
+      "hint_clear_steps": 22,
       "undo_reset_restore_mock_storage": "passed"
     },
     {
       "mode": 7,
-      "hint_clear_steps": 34,
+      "hint_clear_steps": 36,
       "undo_reset_restore_mock_storage": "passed"
     }
   ],
