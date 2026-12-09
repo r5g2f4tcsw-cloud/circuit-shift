@@ -1,0 +1,28 @@
+{
+  "v05_records_and_theme_reload": "passed",
+  "daily_resume_all_three_calendar_rewards": "passed",
+  "layout": [
+    {
+      "width": 390,
+      "height": 844,
+      "buttonsInViewport": true,
+      "boardInViewport": true,
+      "boardBottom": 682
+    },
+    {
+      "width": 320,
+      "height": 750,
+      "buttonsInViewport": true,
+      "boardInViewport": true,
+      "boardBottom": 625
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "buttonsInViewport": true,
+      "boardInViewport": true,
+      "boardBottom": 630
+    }
+  ],
+  "javascript_errors": []
+}
