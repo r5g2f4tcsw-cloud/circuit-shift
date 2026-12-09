@@ -1,27 +1,23 @@
-# Circuit Shift Ver.0.6 — Daily & Rewards Update
+# Circuit Shift Ver.0.7 — Product Design & UX
 
-## 更新内容
-- iPhone実機フィードバックに基づき、1手戻す・リセット・ヒント・次のステージへを盤面の上に配置。固定・デイリーはクリア後に次へ進める。ENDLESSは新しい問題へ進む従来仕様を維持。説明とガイドは下へ移動。小画面では盤面サイズを調整するが、極端に小さい画面や文字拡大時にはスクロールが必要な場合がある。
-- デイリーは2026-12-09から、日本時間0時切替、毎日初級・中級・上級の3問。固定のv1シードと変更していないエンジンで同じ日付・枠の盤面を再現する。全8モードを難易度帯の候補に使用。各枠で5候補を生成し、既知の手数から選ぶ。難易度は目安で人間による体感調整は未実施。過去の日付はカレンダーから選択、未来は不可。端末時刻に依存しサーバー検証なし。
-- デイリーのクリア数・星・ベスト手数・達成日・連続達成日を記録。途中盤面は直近のデイリー1問のみ保存。固定ステージの直近1問およびENDLESSの各モードの盤面を別々に維持。日付を過ぎてもその日の問題を再開可能。
-- 実績30種（基本5、固定クリア6、固定星5、モード別8、デイリー6）。解除済みIDを保存。初回更新時に0.5の記録から解除できる実績も反映する。モード別実績は各モードの固定50問クリア。日数は累計達成日を含み、連続が途切れても解除済み実績・テーマを失わない。
-- テーマ6種（ORIGINAL、NEON、MINIMAL、CYBER、SAKURA、GOLD）。固定星30/60/120/300個、デイリー7日達成で解放。全テーマをプレビュー可能。A/Bの文字・特殊記号・ショート判定を維持。選択を端末に保存。テーマの色覚適合性の詳細評価は今後の課題。
-- 0.5の engine.js、stages.js はバイト単位で同一。固定400問・星1200の記録、ヒント、スワイプ、効果音、演出設定を継承。厳密最少手数は証明済みの場合のみ、移動モードは参考手数。
-- データは端末内保存。同期・オンライン競争・課金・広告なし。旧保存キーを変更せず、新規項目を追加。旧版へのダウングレードは新項目を失う可能性があるため非推奨。
+## Release changes
+- Compact game HUD, top undo/reset/hint/next controls, adaptive square board, short rules and symbols below it. Detailed guide and settings open on demand. Endless mode selector is now a compact select. Version is in Settings. Removed prototype and time-limit advertising text; no time limit was added.
+- Home menu layout simplified. Japanese/English switch with device-language default. Translation dictionary is in `ux.js`; proofreading and full localization coverage remain release tasks.
+- Optional enhanced identification: B endpoints become squares, B wires dashed, A/B labels retained, fault outline. Does not guarantee formal color-vision accessibility compliance.
+- Per-mode first-visit guide/skip; guide shows an actual next-move hint on the existing puzzle. Not a separate mandatory tutorial campaign.
+- Local JSON backup export and restore. Validates records, board history, settings and known keys; confirms replacement, attempts rollback on storage write failure. Restore replaces current data, so export current progress first. No cloud sync or account registration.
 
-## GitHub公開
-1. mainから `development/v0.6` を作成。
-2. ZIPを解凍し、フォルダの中身を開発ブランチ直下へアップロード（.nojekyllも含む）。`rewards.js` は新規必須。既存の同名ファイルも更新。ZIP自体や親フォルダを登録しない。
-3. コミット名 `Update to Circuit Shift Ver.0.6 - Daily & Rewards`。Pull Request base: main、compare: development/v0.6。差分・テストを確認してマージ。
-4. Actions の最新 Pages デプロイ成功を確認。URLとホーム画面アイコンは既存のものを継続利用。ネット接続して「最新版に更新」が表示された場合は押す。表示が VER 0.6 か確認。旧アプリ削除やSafariデータ消去はしない。
-5. 端末で0.5データの維持、主要ボタンと盤面、3問のデイリー、テーマ、実績、機内モード再起動を確認。
+## Compatibility
+`engine.js`, `stages.js`, and `rewards.js` are byte-identical to v0.6. All original save keys retained. New UX key `circuit-shift-ux-v1` and language key `circuit-shift-language-v1`. Fixed stage IDs, daily date keys, and reward IDs unchanged. PWA cache revision 0.7 includes `ux.js`. No new dependencies.
 
-## 今回の検証（同梱JSON）
-- `node tests/engine.test.cjs`：8モード×250問、回帰・全探索比較20問等。
-- `node tests/campaign.test.cjs`：固定400問の解答・再現性・重複検査。
-- `node tests/rewards.test.cjs`：120日×3問=360問の解答・再現性、JST境界、カレンダー制約、連続記録、実績30・テーマ6の条件。
-- `python tests/campaign-browser.py`：固定8モード、解放、再挑戦、保存、統計、旧データ引継ぎ。
-- `python tests/browser-test.py`：8モードの無限、スワイプ、マウス、キーボード、誤操作、取り消し、演出、設定、ガイド。
-- `python tests/rewards-browser.py`：0.5の記録維持、テーマ解放/再起動、デイリー途中再開/3問クリア/カレンダー/実績、390×844・320×750・375×667の固定MASTER主要ボタン/盤面がビューポート内に収まることを確認。
-- ブラウザテストはChromium、HTML直接注入と模擬localStorage。音声・振動APIは模擬。iPhone実機での0.6の保存・更新・Service Workerオフライン動作は未確認。すべての未来のデイリー問題や全端末での表示を検証したわけではない。
-- `tests/build-stages.cjs` は旧カタログ作成時の記録。公開済みの固定ステージを再生成・並べ替えしない。
+## Publish
+Create `development/v0.7` from main. Upload the contents of this directory (not the directory itself), including `ux.js` and `.nojekyll` if possible. Commit to development/v0.7, review PR into main, merge. Confirm Pages deployment, then open the same URL. Never delete the installed PWA or clear Safari data just to update.
+
+## Tests performed
+- `node tests/engine.test.cjs`: 2,000 generated puzzles; `node tests/campaign.test.cjs`: 400 fixed puzzles; `node tests/rewards.test.cjs`: 360 daily puzzles (120 days).
+- Campaign and rewards browser suites passed after UI adaptation (Chromium injected HTML and mocked localStorage); final minor heading/home layout changes are covered by targeted UX smoke test where applicable. Legacy browser-test.py suite did not complete within execution limit; do not treat it as passed.
+- `python tests/ux-browser.py`: fixed MASTER portrait 375×667, 390×844, 393×852, 402×874, 430×932, 440×956, 320×750; legend and board fit without document scroll in tested configurations. Guided hint, language switch, enhanced identification, backup serialization, invalid-file rejection, mock storage restoration passed. File download/reload boundary mocked due to environment limitations. Browser screenshots are not iPhone screenshots.
+- Actual PWA update/offline reload, iPhone safe area/large text/landscape, actual iOS JSON download/import, full localization and accessibility QA, actual performance benchmarking remain unverified. Small screens may scroll rather than make tiles unusably small.
+
+## Device acceptance
+Confirm Settings shows VER 0.7. Check fixed/endless/daily and especially MASTER/CAPACITY on iPhone; rules and symbols should fit without scroll on ordinary portrait screens. Verify prior records, gestures, settings, English, enhanced identification, guide/skip, export and restore with disposable test data, offline launch. Keep an exported backup before any restore.

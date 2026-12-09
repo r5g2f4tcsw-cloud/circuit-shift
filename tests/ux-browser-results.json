@@ -1,0 +1,78 @@
+{
+  "layout": [
+    {
+      "size": [
+        375,
+        667
+      ],
+      "bottom": 656.890625,
+      "board": 282,
+      "scroll": 667,
+      "width": 375
+    },
+    {
+      "size": [
+        390,
+        844
+      ],
+      "bottom": 748.71875,
+      "board": 366,
+      "scroll": 844,
+      "width": 390
+    },
+    {
+      "size": [
+        393,
+        852
+      ],
+      "bottom": 751.6875,
+      "board": 369,
+      "scroll": 852,
+      "width": 393
+    },
+    {
+      "size": [
+        402,
+        874
+      ],
+      "bottom": 760.75,
+      "board": 378,
+      "scroll": 874,
+      "width": 402
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "bottom": 788.71875,
+      "board": 406,
+      "scroll": 932,
+      "width": 430
+    },
+    {
+      "size": [
+        440,
+        956
+      ],
+      "bottom": 798.71875,
+      "board": 416,
+      "scroll": 956,
+      "width": 440
+    },
+    {
+      "size": [
+        320,
+        750
+      ],
+      "bottom": 678.71875,
+      "board": 296,
+      "scroll": 750,
+      "width": 320
+    }
+  ],
+  "guided_hint": "passed",
+  "language_and_identification": "passed",
+  "backup_export_restore_invalid_rejection": "passed",
+  "errors": []
+}

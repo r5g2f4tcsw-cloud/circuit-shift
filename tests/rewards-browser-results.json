@@ -7,21 +7,21 @@
       "height": 844,
       "buttonsInViewport": true,
       "boardInViewport": true,
-      "boardBottom": 682
+      "boardBottom": 627
     },
     {
       "width": 320,
       "height": 750,
       "buttonsInViewport": true,
       "boardInViewport": true,
-      "boardBottom": 625
+      "boardBottom": 557
     },
     {
       "width": 375,
       "height": 667,
       "buttonsInViewport": true,
       "boardInViewport": true,
-      "boardBottom": 630
+      "boardBottom": 553
     }
   ],
   "javascript_errors": []
