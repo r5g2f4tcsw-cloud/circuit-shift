@@ -2,11 +2,11 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 import json,base64
 root=Path(__file__).resolve().parents[1]; html=(root/'index.html').read_text()
-for f in ['engine.js','stages.js','rewards.js','app.js']:html=html.replace(f'<script src="{f}"></script>','<script>'+ (root/f).read_text()+'</script>')
+for f in ['engine.js','stages.js','rewards.js','app.js','ux.js']:html=html.replace(f'<script src="{f}"></script>','<script>'+ (root/f).read_text()+'</script>')
 html=html.replace('src="icon-192.png"','src="data:image/png;base64,'+base64.b64encode((root/'icon-192.png').read_bytes()).decode()+'"')
 P='circuit-shift-0.5-progress-v1'; results={};errors=[]
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);ctx=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1);page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
+ b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);ctx=b.new_context(locale='ja-JP',viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1);page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
  def load(data=None):
   storage=json.dumps(data or {},ensure_ascii=True).replace('</','<\\/')
   shim='<script>window.testStore='+storage+';Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem:k=>window.testStore[k]??null,setItem:(k,v)=>{window.testStore[k]=String(v)}}});</script>'
@@ -32,9 +32,9 @@ with sync_playwright() as pw:
  page.locator('#show-achievements').click();assert page.locator('[data-achievement]').count()==30;assert page.locator('[data-achievement="first"]').evaluate("el=>el.classList.contains('done')");page.locator('#achievements-home').click();page.locator('#show-daily').click();assert page.locator('[data-daily]').count()==3;day=page.locator('#daily-date').inner_text().split()[0];page.locator('[data-daily="0"]').click();hint();reload();page.locator('#continue-game').click();assert page.locator('#moves').inner_text()=='1';solve();assert progress()['dailyRecords'][day+':0']['stars']>=1;assert progress()['records']==old
  for i in [1,2]:page.locator('#record-next').click();solve();assert day+':'+str(i) in progress()['dailyRecords']
  page.locator('#record-next').click();assert page.locator('#daily-screen').is_visible();assert '✓' in page.locator('[data-date="'+day+'"]').inner_text();assert '1日' in page.locator('#daily-summary').inner_text();assert 'daily1' in progress()['earned'];results['daily_resume_all_three_calendar_rewards']='passed'
- page.locator('#daily-home').click();page.screenshot(path=str(root.parent/'circuit_v06_preview.png'),full_page=True,animations='disabled');page.locator('#show-daily').click();page.screenshot(path=str(root.parent/'circuit_v06_daily_preview.png'),full_page=True,animations='disabled');page.locator('#daily-home').click();page.locator('#choose-stage').click();page.locator('#stage-modes button').nth(7).click();page.locator('[data-stage="1"]').click()
+ page.locator('#daily-home').click();page.screenshot(path=str(root.parent/'circuit_v07_preview.png'),full_page=True,animations='disabled');page.locator('#show-daily').click();page.screenshot(path=str(root.parent/'circuit_v07_daily_preview.png'),full_page=True,animations='disabled');page.locator('#daily-home').click();page.locator('#choose-stage').click();page.locator('#stage-modes button').nth(7).click();page.locator('[data-stage="1"]').click()
  layout=[]
  for w,h in [(390,844),(320,750),(375,667)]:
   page.set_viewport_size({'width':w,'height':h});page.evaluate('window.scrollTo(0,0)');pos=page.evaluate("()=>Object.fromEntries(['undo','hint','reset','record-next','board'].map(id=>{const r=document.getElementById(id).getBoundingClientRect();return [id,{top:r.top,bottom:r.bottom}]}))");assert pos['undo']['bottom']<pos['board']['top'];assert pos['record-next']['bottom']<pos['board']['top'];assert pos['record-next']['bottom']<=h;assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');layout.append({'width':w,'height':h,'buttonsInViewport':True,'boardInViewport':pos['board']['bottom']<=h,'boardBottom':round(pos['board']['bottom'])})
- page.set_viewport_size({'width':390,'height':844});page.evaluate('window.scrollTo(0,0)');page.screenshot(path=str(root.parent/'circuit_v06_game_preview.png'),animations='disabled');results['layout']=layout;assert not errors,errors;results['javascript_errors']=errors;b.close()
+ page.set_viewport_size({'width':390,'height':844});page.evaluate('window.scrollTo(0,0)');page.screenshot(path=str(root.parent/'circuit_v07_game_preview.png'),animations='disabled');results['layout']=layout;assert not errors,errors;results['javascript_errors']=errors;b.close()
 print(json.dumps(results,ensure_ascii=False,indent=2))
