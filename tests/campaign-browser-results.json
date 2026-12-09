@@ -1,0 +1,8 @@
+{
+  "fixed_save_clear_unlock_retry_next": "passed",
+  "all_8_campaign_modes_with_hint": "passed",
+  "statistics_endless_resume": "passed",
+  "legacy_storage_resume": "passed",
+  "pwa_offline_reload": "not tested: HTTP navigation blocked by environment",
+  "javascript_errors": []
+}
