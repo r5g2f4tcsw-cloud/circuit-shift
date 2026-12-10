@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict'),R=require('../rewards.js');
+function luminance(hex){return hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0)}
+function contrast(a,b){let x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+let results=[];for(const t of R.themes){let wire=Math.min(...['a','b','c','idle','fault'].map(k=>contrast(t[k],t.tile))),text=Math.min(contrast(t.text,t.bg),contrast(t.text,t.panel),contrast(t.muted,t.panel));assert(wire>=3);assert(text>=4.5);results.push({theme:t.label,minWireContrast:+wire.toFixed(2),minTextContrast:+text.toFixed(2)})}assert.equal(R.themes.length,10);assert.equal(new Set(R.themes.map(t=>t.name)).size,10);console.log(JSON.stringify(results,null,2));

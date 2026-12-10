@@ -37,11 +37,11 @@ with sync_playwright() as pw:
         page.locator('#endless-mode').select_option(str(m));page.locator('#next').click()
         assert page.locator('#moves').inner_text()=='0'
         for n in range(120):
-            if 'CLEAR!' in page.locator('#message').inner_text(): break
+            if 'クリア！' in page.locator('#message').inner_text(): break
             do_hint()
-        assert 'CLEAR!' in page.locator('#message').inner_text(), (m,n)
+        assert 'クリア！' in page.locator('#message').inner_text(), (m,n)
         assert page.locator('#hint').is_disabled()
-        page.locator('#undo').click();assert 'CLEAR!' not in page.locator('#message').inner_text()
+        page.locator('#undo').click();assert 'クリア！' not in page.locator('#message').inner_text()
         page.locator('#reset').click();assert page.locator('#moves').inner_text()=='0'
         do_hint()
         expected=page.locator('#moves').inner_text();assert expected=='1'
@@ -92,9 +92,9 @@ with sync_playwright() as pw:
     page.evaluate("""()=>{window.animLog=[];let original=Element.prototype.animate;Element.prototype.animate=function(frames,opts){window.animLog.push(frames);return original.call(this,frames,opts)}}""")
     do_hint();assert page.evaluate("window.animLog.some(f=>f[0].transform==='rotate(-90deg)')")
     for _ in range(100):
-        if 'CLEAR!' in page.locator('#message').inner_text():break
+        if 'クリア！' in page.locator('#message').inner_text():break
         do_hint()
-    assert 'CLEAR!' in page.locator('#message').inner_text();assert page.locator('#board.cleared').count()==1
+    assert 'クリア！' in page.locator('#message').inner_text();assert page.locator('#board.cleared').count()==1
     assert page.locator('#board .celebration i').count()==28
     page.locator('#undo').click();assert page.locator('#board .celebration').count()==0
     page.locator('#endless-mode').select_option('4');page.locator('#next').click();swipe(page.locator('#board .movable:not(:disabled)').first)

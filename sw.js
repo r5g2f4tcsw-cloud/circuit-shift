@@ -1,6 +1,6 @@
 const PREFIX='circuit-shift:'+self.registration.scope+':';
-const CACHE=PREFIX+'0.7.2';
-const FILES=['./','./index.html','./engine.js','./capacity.js','./stages.js','./rewards.js','./app.js','./ux.js','./beta.js','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+const CACHE=PREFIX+'0.7.4';
+const FILES=['./','./index.html','./engine.js','./capacity.js','./stages.js','./rewards.js','./app.js','./ux.js','./manifest.webmanifest?v=074','./icon-180.png?v=073','./icon-192.png?v=073','./icon-512.png?v=073','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(url=>new Request(url,{cache:'reload'}))))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith(PREFIX)&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));
 self.addEventListener('message',event=>{if(event.data?.type==='SKIP_WAITING')event.waitUntil(self.skipWaiting())});

@@ -1,0 +1,52 @@
+[
+  {
+    "theme": "和紙",
+    "minWireContrast": 4.81,
+    "minTextContrast": 6.28
+  },
+  {
+    "theme": "藍染",
+    "minWireContrast": 4.54,
+    "minTextContrast": 7.87
+  },
+  {
+    "theme": "桜",
+    "minWireContrast": 4.43,
+    "minTextContrast": 6.89
+  },
+  {
+    "theme": "抹茶",
+    "minWireContrast": 3.82,
+    "minTextContrast": 7.13
+  },
+  {
+    "theme": "墨",
+    "minWireContrast": 4.61,
+    "minTextContrast": 7.57
+  },
+  {
+    "theme": "紅葉",
+    "minWireContrast": 4.13,
+    "minTextContrast": 7.03
+  },
+  {
+    "theme": "雪",
+    "minWireContrast": 4.69,
+    "minTextContrast": 6.86
+  },
+  {
+    "theme": "藤",
+    "minWireContrast": 4.26,
+    "minTextContrast": 6.66
+  },
+  {
+    "theme": "夜桜",
+    "minWireContrast": 5.32,
+    "minTextContrast": 8.49
+  },
+  {
+    "theme": "金箔",
+    "minWireContrast": 5.23,
+    "minTextContrast": 8.78
+  }
+]

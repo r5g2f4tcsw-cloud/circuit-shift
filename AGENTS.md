@@ -1,10 +1,12 @@
 # でんきむすび / Denki Musubi development instructions
-- Baseline 0.7.2 Branding & UX. Keep main stable; work on a feature branch and review before merge.
-- Preserve eight modes, tap/swipe, hints, undo, reset, optional sound/motion, offline play, one-screen portrait controls and rules. No life/time limits, mandatory ads, purchases or external tracking.
+- Baseline 0.7.4 Minimal UI Update. Keep main stable; work on a feature branch and review before merge.
+- Preserve eight modes, tap/swipe, hints, undo, reset, optional sound/motion, offline play, one-screen portrait controls and on-demand rules. No life/time limits, mandatory ads, purchases or external tracking.
 - Preserve published fixed boards and stage IDs (including CAPACITY v2). Do not run a catalog regeneration. Legacy engine CAPACITY v1 remains for old daily dates; CAPACITY daily v2 begins 2026-12-10 JST. Do not alter seeds or generator behavior for already published daily dates. Preserve seven other campaign modes and all daily IDs. Do not claim exact optimal moves for slide modes.
 - Retain `circuit-shift-0.3-save-v1`, `circuit-shift-effects-v1`, `circuit-shift-0.5-progress-v1`, `circuit-shift-ux-v1`, `circuit-shift-language-v1`. Preserve `capacityRevision`, `themeEarned`, records, earned achievements, settings and slots. CAPACITY migration is one-time only. Do not reintroduce backup export/import without user request.
 - Stage 01 in all modes guides each action until actual win; stage 02 onward normal. Clear panel must have direct next action for all play types. Ensure incorrect tutorial action does not mutate the board or count moves.
 - Update service worker cache revision and precache list for releases; use relative URLs for Pages. Keep README current. Run engine, campaign, rewards, capacity, UX browser tests and additional legacy browser suites where possible; report actual results and limitations. Human difficulty and iPhone/PWA update require device testing. Never claim browser mocks are device verification.
 
-- Public brand is でんきむすび (Denki Musubi); keep repository path and manifest id/scope unchanged. Japan-first, preserve English. Original home uses ivory, indigo and orange; existing game themes stay intact.
-- Beta metrics are opt-in, local only, separate from game progress, manually copied by testers. No telemetry network calls, identifiers or mandatory consent.
+- Public brand is でんきむすび (Denki Musubi); keep repository path and manifest id/scope unchanged. Japan-first, preserve English. Ten Japanese themes including Washi; retain legacy theme IDs and unlock state. Keep mode names short and preserve English labels.
+- Feedback and beta metrics retired; do not reintroduce without user request. Keep normal play statistics. No telemetry network calls.
+
+- Keep the simplified home (3 primary + 3 secondary entries), flat puzzle board, always-visible capacity/fault/guide when relevant, icon+label controls, help overlay and combined Records tabs. Keep app icon unchanged. The next planned update is simulated ad testing, only after approval.
