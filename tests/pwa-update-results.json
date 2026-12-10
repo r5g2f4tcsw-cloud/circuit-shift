@@ -1,4 +1,1 @@
-{
-  "status": "blocked",
-  "reason": "Chromium net::ERR_BLOCKED_BY_ADMINISTRATOR for localhost; real service worker migration/offline not verified"
-}
+{"status":"not verified","attempted_baseline":"0.7.4","target":"0.7.5","reason":"Chromium localhost navigation blocked: ERR_BLOCKED_BY_ADMINISTRATOR"}
