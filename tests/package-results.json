@@ -1,17 +1,18 @@
 {
-  "unchanged_files": {
-    "engine.js": true,
-    "capacity.js": true,
-    "stages.js": true,
-    "icon.svg": true,
-    "icon-180.png": true,
-    "icon-192.png": true,
-    "icon-512.png": true,
-    "icon-1024.png": true
-  },
-  "manifest_id_scope_start_url_icons_name_preserved": true,
-  "rewards_changes_only_washi_palette": true,
-  "cache_files_exist": true,
-  "icon_dimensions_valid": true,
-  "real_pwa_update": "not tested: ERR_BLOCKED_BY_ADMINISTRATOR"
+  "version": "0.7.5",
+  "byte_identical_to_074": [
+    "engine.js",
+    "capacity.js",
+    "stages.js",
+    "rewards.js",
+    "icon.svg",
+    "icon-180.png",
+    "icon-192.png",
+    "icon-512.png",
+    "icon-1024.png",
+    "manifest.webmanifest"
+  ],
+  "sw_precache_exists": true,
+  "ads_js_precached": true,
+  "standalone_scripts_inlined": true
 }

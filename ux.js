@@ -1,5 +1,27 @@
 (()=>{'use strict';const $=id=>document.getElementById(id),key='circuit-shift-language-v1';let lang=(navigator.language||'ja').startsWith('ja')?'ja':'en';try{const l=localStorage.getItem(key);if(['ja','en'].includes(l))lang=l}catch(e){}
-const pairs=`はじめる|Play
+const pairs=`広告テストグループ：|Ad test group: 
+模擬広告のみ・外部送信なし|Mock ads only · no external transmission
+模擬バナー広告|Mock banner ad
+テスト広告|Test ad
+ひと息、ひらめき。|Take a moment. Discover.
+模擬バナー|Mock banner
+広告限定きせかえ|Ad-exclusive theme
+通常10テーマとは別の限定テーマです。|A bonus theme, separate from the 10 regular themes.
+竹林|Bamboo
+広告限定テーマ|Ad-exclusive theme
+永久解放済み|Permanently unlocked
+24時間体験中|24-hour trial active
+広告で永久解放（30秒）|Watch ad to unlock (30 sec)
+広告で24時間体験（30秒）|Watch ad for 24h trial (30 sec)
+任意視聴型テスト広告|Rewarded test ad
+全画面テスト広告|Interstitial test ad
+広告体験の検証用です。実際の広告ではありません。|For ad experience testing. Not a real ad.
+でんきむすび　テスト広告|Denki Musubi · Test ad
+広告の残り時間|Ad time remaining
+広告を閉じる|Close ad
+報酬を受け取る|Claim reward
+中断する（報酬なし）|Cancel (no reward)
+はじめる|Play
 つづきから|Continue
 記録|Records
 その他のメニュー|More options
