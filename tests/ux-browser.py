@@ -5,7 +5,7 @@ root=Path(__file__).resolve().parents[1]
 html=(root/'index.html').read_text()
 for f in ['engine.js','capacity.js','stages.js','rewards.js','beta.js','app.js','ux.js']:
  html=html.replace(f'<script src="{f}"></script>','<script>'+ (root/f).read_text()+'</script>')
-html=html.replace('src="icon-192.png"','src="data:image/png;base64,'+base64.b64encode((root/'icon-192.png').read_bytes()).decode()+'"')
+html=html.replace('src="icon-192.png?v=073"','src="data:image/png;base64,'+base64.b64encode((root/'icon-192.png').read_bytes()).decode()+'"')
 P='circuit-shift-0.5-progress-v1';S='circuit-shift-0.3-save-v1';errors=[];res={}
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);ctx=b.new_context(locale='ja-JP',viewport={'width':402,'height':874},is_mobile=True,has_touch=True,device_scale_factor=1,service_workers='block');page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)));page.set_default_timeout(3000)
@@ -15,7 +15,7 @@ with sync_playwright() as pw:
   shim='<script>window.testStore='+json.dumps(data)+';Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem:k=>window.testStore[k]??null,setItem:(k,v)=>{window.testStore[k]=String(v)},removeItem:k=>{delete window.testStore[k]}}});</script>'
   page.set_content(html.replace('</head>',shim+'</head>',1));page.wait_for_selector('#home-screen:not([hidden])')
  load(data);v=page.evaluate('(k)=>JSON.parse(localStorage.getItem(k))',P);assert set(v['records'])=={'0:1'};assert v['themeName']=='NEON' and 'MINIMAL' in v['themeEarned'] and 'stars60' in v['earned'];assert v['dailyRecords']==old['dailyRecords'];assert v['last']['stage']==1;assert v['capacityRevision']==2;res['migration']='passed'
- page.locator('#settings-toggle').click();assert page.locator('#backup-export').count()==0;assert '0.7.2' in page.locator('.version').inner_text();page.locator('#motion-setting').uncheck();page.locator('#sound-setting').uncheck();page.locator('#settings-close').click()
+ page.locator('#settings-toggle').click();assert page.locator('#backup-export').count()==0;assert '0.7.4' in page.locator('.version').inner_text();page.locator('#motion-setting').uncheck();page.locator('#sound-setting').uncheck();page.locator('#settings-close').click()
  def click(sel):page.locator(sel).evaluate('(el)=>el.click()')
  def solve_guided():
   count=0; kinds=set();cdp=ctx.new_cdp_session(page)
@@ -29,7 +29,7 @@ with sync_playwright() as pw:
     tile.tap();kinds.add('tap')
    else:tile.evaluate('(e)=>e.click()');kinds.add('tap')
    count+=1
-  cdp.detach();assert 'CLEAR!' in page.locator('#message').inner_text();assert page.locator('#popup-next').is_visible();return count,sorted(kinds)
+  cdp.detach();assert 'クリア！' in page.locator('#message').text_content(), (m,count,page.locator('#level').text_content(),page.locator('#message').text_content(),errors);assert page.locator('#popup-next').is_visible();return count,sorted(kinds)
  results=[]
  for m in range(8):
   click('#choose-stage');page.locator('#stage-modes button').nth(m).evaluate('(e)=>e.click()');click('[data-stage="1"]');assert page.locator('#guided-step').is_visible();assert page.locator('#board .hint').count()==1
@@ -40,11 +40,11 @@ with sync_playwright() as pw:
   if m in (5,7):
    sizes=[]
    for w,h in [(375,667),(390,844),(393,852),(402,874),(430,932),(440,956),(320,750)]:
-    page.set_viewport_size({'width':w,'height':h});page.wait_for_timeout(70);pos=page.evaluate("()=>({bottom:document.querySelector('.legend').getBoundingClientRect().bottom,board:document.querySelector('#board').getBoundingClientRect().width,width:document.documentElement.scrollWidth})");assert pos['bottom']<=h and pos['width']<=w,(m,w,h,pos);sizes.append([w,h,round(pos['board'])])
+    page.set_viewport_size({'width':w,'height':h});page.wait_for_timeout(70);pos=page.evaluate("()=>({bottom:document.querySelector('#tutorial-toggle').getBoundingClientRect().bottom,board:document.querySelector('#board').getBoundingClientRect().width,width:document.documentElement.scrollWidth})");assert pos['bottom']<=h and pos['width']<=w,(m,w,h,pos);sizes.append([w,h,round(pos['board'])])
    res['layout_'+str(m)]=sizes;page.set_viewport_size({'width':402,'height':874});page.wait_for_timeout(100)
-   if m==5:page.screenshot(path=str(root.parent/'denki_v072_tutorial_preview.png'))
+   if m==5:page.screenshot(path=str(root.parent/'denki_v074_tutorial_preview.png'))
   count,kinds=solve_guided();assert int(page.locator('#moves').inner_text())==count
-  if m==0:page.screenshot(path=str(root.parent/'denki_v072_clear_preview.png'))
+  if m==0:page.screenshot(path=str(root.parent/'denki_v074_clear_preview.png'))
   page.locator('#popup-next').tap();assert page.locator('#level').inner_text()=='02' and not page.locator('#guided-step').is_visible();results.append({'mode':m,'moves':count,'inputs':kinds,'nextStage':True});click('#game-home')
  res['tutorials']=results
  # Reopening after migration preserves new CAPACITY completion.
@@ -52,9 +52,9 @@ with sync_playwright() as pw:
  click('#choose-stage');page.locator('#stage-modes button').nth(5).evaluate('(e)=>e.click()');click('[data-stage="1"]');assert page.locator('#guided-step').is_visible();click('#game-settings');page.locator('#language-setting').select_option('en');click('#settings-close');assert 'Guide' in page.locator('#guided-step').inner_text();assert 'Undo' in page.locator('#undo').inner_text();res['english_guide']=True
  # Late-stage three-source UI and next buttons for daily/endless.
  click('#game-settings');page.locator('#language-setting').select_option('ja');click('#settings-close');click('#game-home');saved=page.evaluate('window.testStore');prog=json.loads(saved[P]);prog['records'].update({f'5:{i}':{'best':20,'stars':1} for i in range(1,50)});saved[P]=json.dumps(prog);page.close();page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)));load(saved)
- click('#choose-stage');page.locator('#stage-modes button').nth(5).evaluate('(e)=>e.click()');click('#next-page');click('[data-stage="50"]');assert page.locator('#capacity div').count()==3 and page.locator('#legend-c').is_visible();page.wait_for_timeout(100);page.screenshot(path=str(root.parent/'denki_v072_capacity_preview.png'))
+ click('#choose-stage');page.locator('#stage-modes button').nth(5).evaluate('(e)=>e.click()');click('#next-page');click('[data-stage="50"]');assert page.locator('#capacity div').count()==3 and page.locator('#legend-c').get_attribute('hidden') is None;page.wait_for_timeout(100);page.screenshot(path=str(root.parent/'denki_v074_capacity_preview.png'))
  for w,h in [(375,667),(402,874),(320,750)]:
-  page.set_viewport_size({'width':w,'height':h});page.wait_for_timeout(80);assert page.locator('.legend').bounding_box()['y']+page.locator('.legend').bounding_box()['height']<=h
+  page.set_viewport_size({'width':w,'height':h});page.wait_for_timeout(80);assert page.locator('#tutorial-toggle').bounding_box()['y']+page.locator('#tutorial-toggle').bounding_box()['height']<=h
  page.set_viewport_size({'width':402,'height':874});page.wait_for_timeout(100)
  def solve_normal():
   for i in range(100):

@@ -1,0 +1,4 @@
+{
+  "status": "blocked",
+  "reason": "Chromium net::ERR_BLOCKED_BY_ADMINISTRATOR for localhost; real service worker migration/offline not verified"
+}

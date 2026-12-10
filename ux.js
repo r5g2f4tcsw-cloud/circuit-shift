@@ -1,17 +1,44 @@
 (()=>{'use strict';const $=id=>document.getElementById(id),key='circuit-shift-language-v1';let lang=(navigator.language||'ja').startsWith('ja')?'ja':'en';try{const l=localStorage.getItem(key);if(['ja','en'].includes(l))lang=l}catch(e){}
-const pairs=`でんきむすび|Denki Musubi
+const pairs=`はじめる|Play
+つづきから|Continue
+記録|Records
+その他のメニュー|More options
+記録の表示切替|Record view
+メニュー|Menu
+手数 / 目安|Moves / Target
+1手戻す|Undo
+戻す|Undo
+あそび方|How to play
+でんきむすび|Denki Musubi
 回して、つないで、ひらめく。|Rotate, connect, discover.
 8種類の回路パズル|8 circuit puzzle modes
+矢印つなぎ|DIODE
+きせかえ|Themes
+エンドレス|Endless
+クリア！|Clear!
+自己ベスト更新！|New best!
+達人|Expert
+選択中|Selected
+和紙|Washi
+藍染|Aizome
+桜|Sakura
+抹茶|Matcha
+墨|Sumi
+紅葉|Momiji
+雪|Yuki
+藤|Fuji
+夜桜|Yozakura
+金箔|Kinpaku
 全400問|400 stages
 今日の挑戦|Daily Challenge
 何度でも新しい問題|Unlimited new puzzles
-基本回路|CLASSIC
-二色回路|DUAL
-切替回路|SWITCH
-複合回路|FUSION
-移動回路|SHIFT
-電力分配|CAPACITY
-究極回路|MASTER
+つなぐ|CLASSIC
+2色つなぎ|DUAL
+きりかえ|SWITCH
+ミックス|FUSION
+スライド|SHIFT
+電力バランス|CAPACITY
+マスター|MASTER
 配線をつないで通電させよう|Connect the wires to power the devices
 AとBの電力を分けよう|Keep A and B power separate
 Sで経路を選ぼう|Choose a route with S
@@ -21,25 +48,6 @@ Sで経路を選ぼう|Choose a route with S
 矢印の向きに電流を流そう|Direct power along the arrow
 色・容量・経路を確認しよう|Check colors, capacity and routes
 空きマスへ移動しよう|Move into the empty cell
-ゲームへのご意見・テスト記録|Feedback and test records
-ゲームへのご意見|Game feedback
-ご協力は任意です。テスト記録は同意後にこの端末だけに保存され、自動送信されません。|Participation is optional. Test records stay on this device after consent and are never sent automatically.
-テスト記録に協力する|Enable local test records
-面白さ|Enjoyment
-好きなモード|Favorite mode
-難易度|Difficulty
-また遊びたいですか？|Would you play again?
-改善点（個人情報は書かないでください）|Feedback (do not include personal information)
-未回答|Not answered
-簡単すぎる|Too easy
-ちょうど良い|Just right
-難しすぎる|Too hard
-はい|Yes
-わからない|Not sure
-いいえ|No
-回答・記録をコピー|Copy feedback and records
-テスト記録だけ消去|Delete test records only
-共有用テキスト|Text to share
 ◇をタップして接続先を変更|Tap ◇ to change source
 容量超過を解消|Resolve overload
 ◇は隣接する電源から受電可能。装置の向きとSの分岐を合わせ、供給量以内に消費量を収めます。|Shared devices accept adjacent sources. Align the devices and S branches, and keep demand within supply.
@@ -192,7 +200,7 @@ AとBの回路を分けながら、Sで経路を選びます。|Keep A and B sep
 矢印付きパネルは一方向にだけ通電します。電源から装置に向けて矢印を合わせましょう。|Arrow tiles allow power in one direction only. Point them from source to device.
 応用：全ギミック|Master: all mechanics
 回転・スワイプ・切替・一方通行を組み合わせ、色と容量の条件も満たします。|Combine rotation, sliding, switches and diodes while satisfying color and capacity constraints.
-電源は固定。通常のパネルはタップで90°回転（形状が変わらない回転は省略）。Sは2経路を切り替えます。矢印付きパネルは矢印の向きにのみ通電。SHIFT・MASTERではタップで回転、空きマスに隣接するパネルを空きマス方向へスワイプすると移動します。PCではマウスでドラッグ、キーボードではパネルにフォーカスして矢印キーで移動できます。黒い壁は移動できません。◇はA/Bどちらでも受電可能。数字は供給量・消費量を示し、容量超過はクリア不可。すべての配線が接続され、全装置に正しい電力が届き、未通電・ショート・容量超過がないとクリア。固定盤面の最少手数は探索で証明できた場合のみ表示。移動モードは既知の解答手順による参考手数です。|Sources are fixed. Tap to rotate 90° (equivalent orientations are skipped). S switches routes. Diodes pass power only in the arrow direction. SHIFT and MASTER: swipe an adjacent tile into the empty cell; on desktop, drag or use arrow keys with a tile focused. Walls cannot move. ◇ accepts A or B. Numbers indicate supply/demand. Connect every wire and correctly power every device without shorts or overloads. Optimal moves are shown only when proven; slide modes show a known solution target.
+電源は固定。通常のパネルはタップで90°回転（形状が変わらない回転は省略）。Sは経路を切り替えます。矢印付きパネルは矢印の向きにのみ通電。SHIFT・MASTERではタップで回転、空きマスに隣接するパネルを空きマス方向へスワイプすると移動します。PCではマウスでドラッグ、キーボードではパネルにフォーカスして矢印キーで移動できます。黒い壁は移動できません。◇は隣接経路のどの電源でも受電可能。数字は供給量・消費量を示し、容量超過はクリア不可。すべての配線が接続され、全装置に正しい電力が届き、未通電・ショート・容量超過がないとクリア。固定盤面の最少手数は探索で証明できた場合のみ表示。移動モードは既知の解答手順による参考手数です。|Sources are fixed. Tap to rotate 90° (equivalent orientations are skipped). S switches routes. Diodes pass power only in the arrow direction. SHIFT and MASTER: swipe an adjacent tile into the empty cell; on desktop, drag or use arrow keys with a tile focused. Walls cannot move. ◇ accepts any adjacent source. Numbers indicate supply/demand. Connect every wire and correctly power every device without shorts or overloads. Optimal moves are shown only when proven; slide modes show a known solution target.
 クリアすると次の問題が解放されます。全8モードは最初から選択可能。各モード内で手数の目安が段階的に増えます（10問ごとにBeginner / Easy / Normal / Hard / Expert）。移動モードの星は参考手数による評価です。|Clear a stage to unlock the next. All eight modes are available from the start. Target moves increase across five tiers. Slide-mode stars use reference targets.
 記録はこの端末内のみ。総手数・プレイ日数はVer.0.5以降の操作を集計します。|Records are stored on this device. Moves and play days count activity since v0.5.
 日本時間の同じ日付には共通の3問。過去の日付も挑戦可能。連続記録が途切れても獲得済みの報酬は失われません。|Three shared puzzles per JST date. Replay past days. Earned rewards remain even if a streak ends.
@@ -276,7 +284,7 @@ iPhone：Safariの共有メニューから「ホーム画面に追加」|iPhone:
 4×4・一方通行|4×4 · Diodes
 5×5・全ギミック|5×5 · All mechanics`.split('\n').map(x=>x.split('|'));
 const dict=new Map(pairs),ordered=pairs.sort((a,b)=>b[0].length-a[0].length);const patterns=[[/^(\d+)行(\d+)列の強調パネルを空きマス方向にスワイプ。$/,'Swipe highlighted tile (row $1, col $2) into the empty cell.'],[/^(\d+)行(\d+)列の強調パネルを1回タップ。$/,'Tap highlighted tile (row $1, col $2) once.'],[/(\d+)行(\d+)列/g,'Row $1, col $2'],[/固定ステージで星(\d+)個/g,'Earn $1 campaign stars'],[/固定ステージ(\d+)問クリア/g,'Clear $1 campaign stages'],[/デイリー(\d+)日分達成/g,'Complete $1 daily sets'],[/星(\d+)個/g,'$1 stars'],[/(\d+)日達成/g,'$1 days complete'],[/(\d+)日/g,'$1 days'],[/(\d+)分/g,'$1 min'],[/(\d+)手/g,'$1 moves'],[/ の3問/g,' · 3 puzzles'],[/ステージ (\d+)/g,'Stage $1'],[/星 (\d+)/g,'Stars $1']];
-function tr(s){const core=s.trim();if(dict.has(core))return s.replace(core,dict.get(core));if(!/[\u3040-\u30ff\u3400-\u9fff]/.test(s))return s;for(const [r,v] of patterns)s=s.replace(r,v);for(const [k,v] of ordered)if(k.length>1)s=s.split(k).join(v);return s}
+function tr(s){const core=s.trim();if(dict.has(core))return s.replace(core,dict.get(core));if(!/[\u3040-\u30ff\u3400-\u9fff]/.test(s))return s;for(const [r,v] of patterns)s=s.replace(r,v);s=s.replace(/(^| · |選択中 )(つなぐ|スライド|マスター|和紙|藍染|桜|抹茶|墨|紅葉|雪|藤|夜桜|金箔)(?=$| · | \d|\s*\/)/g,(_,prefix,k)=>prefix+dict.get(k));for(const [k,v] of ordered)if(k.length>1&&!['つなぐ','スライド','マスター','桜','夜桜','藍染','和紙','抹茶','墨','紅葉','雪','藤','金箔'].includes(k))s=s.split(k).join(v);return s}
 const originals=new WeakMap(),attrs=new WeakMap();function node(n){if(n.nodeType!==3||!n.parentElement||n.parentElement.closest('script,style,option[value="ja"]'))return;const p=originals.get(n),raw=p&&n.nodeValue===p.out?p.raw:n.nodeValue,out=lang==='en'?tr(raw):raw;originals.set(n,{raw,out});if(n.nodeValue!==out)n.nodeValue=out}function label(e){if(!e.hasAttribute('aria-label'))return;const v=e.getAttribute('aria-label'),p=attrs.get(e),raw=p&&p.out===v?p.raw:v,out=lang==='en'?tr(raw):raw;attrs.set(e,{raw,out});if(out!==v)e.setAttribute('aria-label',out)}function walk(root){if(root.nodeType===3){node(root);return}if(root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())node(n);label(root);root.querySelectorAll('[aria-label]').forEach(label)}
 let queued=false;function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;fit()})}}function fit(){if(!document.body.classList.contains('playing'))return;const b=$('board'),g=$('game-screen');if(!b.getClientRects().length)return;const br=b.getBoundingClientRect(),gr=g.getBoundingClientRect(),pad=parseFloat(getComputedStyle(document.querySelector('main')).paddingBottom),vh=window.visualViewport?.height||innerHeight,w=Math.floor(Math.min(420,g.clientWidth,Math.max(220,vh-gr.top-(gr.height-br.height)-pad-4)));if(b.style.getPropertyValue('--fit-board')!==w+'px')b.style.setProperty('--fit-board',w+'px')}
 new MutationObserver(rs=>{for(const r of rs){if(r.type==='characterData')node(r.target);else if(r.type==='attributes'){if(r.attributeName==='aria-label')label(r.target)}else for(const n of r.addedNodes)walk(n)}schedule()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','hidden']});function apply(){document.title=lang==='en'?'Denki Musubi':'でんきむすび';document.documentElement.lang=lang;$('language-setting').value=lang;walk(document.body);schedule()}$('language-setting').onchange=e=>{lang=e.target.value;try{localStorage.setItem(key,lang)}catch(e){}apply()};apply();window.addEventListener('resize',schedule);window.visualViewport?.addEventListener('resize',schedule);document.fonts?.ready.then(schedule);

@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 import json,base64
 root=Path(__file__).resolve().parents[1]; html=(root/'index.html').read_text()
 for f in ['engine.js','capacity.js','stages.js','rewards.js','beta.js','app.js','ux.js']:html=html.replace(f'<script src="{f}"></script>','<script>'+ (root/f).read_text()+'</script>')
-html=html.replace('src="icon-192.png"','src="data:image/png;base64,'+base64.b64encode((root/'icon-192.png').read_bytes()).decode()+'"')
+html=html.replace('src="icon-192.png?v=073"','src="data:image/png;base64,'+base64.b64encode((root/'icon-192.png').read_bytes()).decode()+'"')
 P='circuit-shift-0.5-progress-v1'; results={};errors=[]
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);ctx=b.new_context(locale='ja-JP',viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1);page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
@@ -23,7 +23,7 @@ with sync_playwright() as pw:
   else:tile.tap()
  def solve():
   for _ in range(110):
-   if 'CLEAR!' in page.locator('#message').inner_text():return
+   if 'クリア！' in page.locator('#message').inner_text():return
    hint()
   raise AssertionError('not cleared')
  # seed 0.5 user progress and preferences, verify retained when opening daily
