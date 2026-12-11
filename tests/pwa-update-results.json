@@ -1,1 +1,1 @@
-{"status":"not verified","attempted_baseline":"0.7.4","target":"0.7.5","reason":"Chromium localhost navigation blocked: ERR_BLOCKED_BY_ADMINISTRATOR"}
+{"status":"blocked","reason":"Chromium Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at local HTTP URL","version":"0.7.6","real_service_worker_update_verified":false}

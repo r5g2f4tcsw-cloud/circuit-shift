@@ -1,6 +1,6 @@
 {
-  "version": "0.7.5",
-  "byte_identical_to_074": [
+  "version": "0.7.6",
+  "byte_identical_to_075": [
     "engine.js",
     "capacity.js",
     "stages.js",
@@ -13,6 +13,6 @@
     "manifest.webmanifest"
   ],
   "sw_precache_exists": true,
-  "ads_js_precached": true,
+  "ad_dev_precached": true,
   "standalone_scripts_inlined": true
 }

@@ -1,0 +1,8 @@
+{
+  "normal_hidden": true,
+  "dev_scenarios_and_isolation": true,
+  "restart_during_interstitial": true,
+  "restart_during_reward_no_grant": true,
+  "failed_progress_write_skips_ad": true,
+  "malformed_saved_json_protected": true
+}
