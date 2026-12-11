@@ -1,0 +1,9 @@
+{
+  "fixedCostIncreased": 348,
+  "fixedCostUnchanged": 52,
+  "firstFiveUnchanged": 40,
+  "legacyDailyMatches": 42,
+  "newEndlessSamples": 320,
+  "hintsAfterRandomActions": "passed",
+  "maxSearchNodes": 8191
+}

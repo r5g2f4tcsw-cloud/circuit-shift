@@ -1,7 +1,7 @@
 /** Run once in Google Apps Script. Creates two unpublished forms and a shared response spreadsheet. */
 function createDenkiMusubiSurveys() {
   const url='https://r5g2f4tcsw-cloud.github.io/circuit-shift/';
-  const ss=SpreadsheetApp.create('でんきむすび Ver.0.7.7｜A/Bユーザーテスト');
+  const ss=SpreadsheetApp.create('でんきむすび Ver.0.7.8｜A/Bユーザーテスト');
   const info=ss.getSheets()[0];info.setName('管理情報');
   const init=FormApp.create('でんきむすび｜初回アンケート（広告比較）',false);
   const final=FormApp.create('でんきむすび｜7日後アンケート（広告比較）',false);
@@ -46,7 +46,7 @@ function createDenkiMusubiSurveys() {
   c(final,'最も面白かったモード',modes);rating(final,'ゲーム全体の面白さ');rating(final,'デイリーの魅力');rating(final,'きせかえの魅力');
   c(final,'これからも遊びたいと思いますか？',intent);c(final,'正式版のダウンロード意向',['ダウンロードしたい','検討する','ダウンロードしない']);
   free(final,'継続した理由・遊ばなくなった理由');free(final,'最も改善してほしいこと');ads(final,true);
-  info.getRange('A1:B10').setValues([['項目','内容'],['版','Ver.0.7.7'],['ゲームA',url+'?ads=A'],['ゲームB',url+'?ads=B'],['初回 編集',init.getEditUrl()],['初回 回答',init.getPublishedUrl()],['7日後 編集',final.getEditUrl()],['7日後 回答',final.getPublishedUrl()],['集計',ss.getUrl()],['注意','フォームは未公開。公開・リンク権限・匿名回答を確認してから配布。']]);
+  info.getRange('A1:B10').setValues([['項目','内容'],['版','Ver.0.7.8'],['ゲームA',url+'?ads=A'],['ゲームB',url+'?ads=B'],['初回 編集',init.getEditUrl()],['初回 回答',init.getPublishedUrl()],['7日後 編集',final.getEditUrl()],['7日後 回答',final.getPublishedUrl()],['集計',ss.getUrl()],['注意','フォームは未公開。公開・リンク権限・匿名回答を確認してから配布。']]);
   info.getRange('A1:B1').setBackground('#284D81').setFontColor('#FFFFFF').setFontWeight('bold');info.setFrozenRows(1);info.setColumnWidth(1,160);info.setColumnWidth(2,650);
   Logger.log('管理シート: '+ss.getUrl());Logger.log('初回編集: '+init.getEditUrl());Logger.log('7日後編集: '+final.getEditUrl());
 }

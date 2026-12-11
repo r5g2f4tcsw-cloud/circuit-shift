@@ -265,6 +265,10 @@ AとBの回路を分けながら、Sで経路を選びます。|Keep A and B sep
 ふつう|Normal
 やさしい|Easy
 むずかしい|Hard
+次の問題の難易度|Next puzzle difficulty
+最高難度|Ultimate
+極難問|Extreme
+超難問|Expert+
 難易度|Difficulty
 の3問|3 puzzles
 、|, 

@@ -1,4 +1,4 @@
-# Ver.0.7.7 / Ver.0.8 引き継ぎ
+# Ver.0.7.8 / Ver.0.8 引き継ぎ
 
 - engine.js / capacity.js / stages.js / rewards.js: ゲームコア。公開済みID・問題・通常テーマを変更しない。
 - app.js: 画面・プレイ・保存連携。DOM一括更新とSVGキャッシュ。保存の構造検証。旧キーを維持。

@@ -3,19 +3,19 @@ const Capacity=(()=>{
 const C=Circuit;
 const rng=seed=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
 function make(r,tier=4){
- const n=tier===0?3:tier<=2?4:5, buses=tier>=4?3:2, rows=Array.from({length:buses},(_,i)=>i*2), sources=[1,2,4];
+ const n=tier===0?3:tier<=2?4:tier<=5?5:tier===6?6:7, buses=tier>=4?3:2, rows=Array.from({length:buses},(_,i)=>i*2), sources=[1,2,4];
  for(let attempt=0;attempt<1000;attempt++){
  const cells=[], choices=[]; const add=(x,y,t)=>{cells.push({x,y,t});};
  // Each source feeds a distinct backbone. Shared loads can connect to either adjacent backbone.
  const possible=[];for(let b=0;b<buses-1;b++)for(let x=1;x<n;x++)possible.push({x,y:b*2+1,b});
- const want=tier===0?2:tier===1?2:tier===2?3:tier===3?4:tier===4?6:8;
+ const want=tier===0?2:tier===1?2:tier===2?3:tier===3?4:tier===4?6:tier===5?8:tier===6?10:12;
  for(let i=possible.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[possible[i],possible[j]]=[possible[j],possible[i]];}
- const loads=possible.slice(0,want).sort((a,b)=>a.y-b.y||a.x-b.x).map((a,i)=>({...a,d:1+Math.floor(r()*(tier===0?4:9)),side:r()<.5?0:1}));
+ const loads=possible.slice(0,want).sort((a,b)=>a.y-b.y||a.x-b.x).map((a,i)=>({...a,d:1+Math.floor(r()*(tier===0?4:tier>=6?18:9)),side:r()<.5?0:1}));
  if(tier===0){loads[0].d=2;loads[1].d=3;loads[0].side=0;loads[1].side=1;}
  const caps=Array(buses).fill(0);for(const l of loads)caps[l.b+l.side]+=l.d;if(caps.some(x=>!x))continue;
  // Count feasible assignments (all supply exactly used). Prefer constrained instances.
  let solutions=0;for(let m=0;m<(1<<loads.length);m++){let use=Array(buses).fill(0);loads.forEach((l,i)=>use[l.b+((m>>i)&1)]+=l.d);if(use.every((v,i)=>v===caps[i]))solutions++;}
- if(solutions>(tier<4?1:3))continue;
+ if(solutions>(tier<4||tier>=6?1:3))continue;
  const turn=Math.floor(r()*4),mirror=r()<.5;
  const xy=(x,y)=>{if(mirror)x=n-1-x;for(let i=0;i<turn;i++)[x,y]=[n-1-y,x];return y*n+x;};
  const mask=m=>{let z=0;for(let d of C.bits(m)){if(mirror)d=(4-d)%4;z|=1<<((d+turn)%4);}return z;};
@@ -32,7 +32,7 @@ function make(r,tier=4){
  const pos=Array(n*n).fill(-2),tiles=[];for(const {x,y,t} of cells){pos[xy(x,y)]=tiles.length;tiles.push(t);}
  const p={n,mode:5,capacityV2:true,tiles,target:{pos,ori:tiles.map(()=>0)},scramble:[],assignmentCount:solutions};
  const initial=C.clone(p.target); // Start from a physically connected but overloaded assignment, then disturb some switches on harder boards.
- const wrong=loads.slice();const flips=tier===0?1:Math.min(loads.length,1+Math.floor(tier/2)+Math.floor(r()*2));
+ const wrong=loads.slice();const flips=tier===0?1:Math.min(loads.length,1+Math.floor(tier/2)+Math.floor(r()*2)+(tier>=6?3:0));
  for(let i=wrong.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[wrong[i],wrong[j]]=[wrong[j],wrong[i]];}
  for(const l of wrong.slice(0,flips)){
   const id=pos[xy(l.x,l.y)];initial.ori[id]=1;
@@ -44,7 +44,7 @@ function make(r,tier=4){
   initial.ori[id]=t.opts.findIndex(o=>o.mask===mask(desired));
  }
  if(C.status(p,initial).win||!C.status(p,initial).overload.length)continue;
- if(tier>=2){const ids=tiles.map((t,i)=>t.kind==='switch'?i:-1).filter(i=>i>=0);for(let k=0;k<tier-1;k++){const id=ids[Math.floor(r()*ids.length)];initial.ori[id]=(initial.ori[id]+1)%tiles[id].opts.length;}}
+ if(tier>=2){const ids=tiles.map((t,i)=>t.kind==='switch'?i:-1).filter(i=>i>=0);for(let k=0;k<(tier>=6?tier+4:tier-1);k++){const id=ids[Math.floor(r()*ids.length)];initial.ori[id]=(initial.ori[id]+1)%tiles[id].opts.length;}}
  p.initial=initial;if(C.status(p,p.initial).win)continue;
  return p;
  }
