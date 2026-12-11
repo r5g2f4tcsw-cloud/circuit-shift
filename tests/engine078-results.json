@@ -1,0 +1,56 @@
+{
+  "results": [
+    {
+      "mode": "CLASSIC",
+      "generated": 250,
+      "exact": 250,
+      "largest_search_nodes": 1
+    },
+    {
+      "mode": "DUAL",
+      "generated": 250,
+      "exact": 250,
+      "largest_search_nodes": 5
+    },
+    {
+      "mode": "SWITCH",
+      "generated": 250,
+      "exact": 250,
+      "largest_search_nodes": 7
+    },
+    {
+      "mode": "FUSION",
+      "generated": 250,
+      "exact": 250,
+      "largest_search_nodes": 13
+    },
+    {
+      "mode": "SHIFT",
+      "generated": 250,
+      "exact": 0,
+      "largest_search_nodes": 0
+    },
+    {
+      "mode": "CAPACITY",
+      "generated": 250,
+      "exact": 250,
+      "largest_search_nodes": 3
+    },
+    {
+      "mode": "DIODE",
+      "generated": 250,
+      "exact": 250,
+      "largest_search_nodes": 15
+    },
+    {
+      "mode": "MASTER",
+      "generated": 250,
+      "exact": 0,
+      "largest_search_nodes": 0
+    }
+  ],
+  "random_action_and_undo": "passed",
+  "capacity_alternative_250": "passed",
+  "directed_short_wrong": "passed",
+  "brute_force_comparisons": 20
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "mode": "CLASSIC",
+    "passed": 50,
+    "exact": 50,
+    "firstCost": 3,
+    "lastCost": 63
+  },
+  {
+    "mode": "DUAL",
+    "passed": 50,
+    "exact": 50,
+    "firstCost": 9,
+    "lastCost": 80
+  },
+  {
+    "mode": "SWITCH",
+    "passed": 50,
+    "exact": 50,
+    "firstCost": 8,
+    "lastCost": 74
+  },
+  {
+    "mode": "FUSION",
+    "passed": 50,
+    "exact": 50,
+    "firstCost": 15,
+    "lastCost": 67
+  },
+  {
+    "mode": "SHIFT",
+    "passed": 50,
+    "exact": 0,
+    "firstCost": 8,
+    "lastCost": 86
+  },
+  {
+    "mode": "CAPACITY",
+    "passed": 50,
+    "exact": 50,
+    "firstCost": 3,
+    "lastCost": 30
+  },
+  {
+    "mode": "DIODE",
+    "passed": 50,
+    "exact": 50,
+    "firstCost": 10,
+    "lastCost": 89
+  },
+  {
+    "mode": "MASTER",
+    "passed": 50,
+    "exact": 0,
+    "firstCost": 21,
+    "lastCost": 110
+  }
+]

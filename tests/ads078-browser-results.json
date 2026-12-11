@@ -1,0 +1,11 @@
+{
+  "url_routing": "mock group parameter; real URL navigation blocked",
+  "legacy_progress_and_group_A": true,
+  "banner_layout_4_sizes": true,
+  "interstitial_save_before_display_and_resume": true,
+  "reward_cancel_trial_and_expiry": true,
+  "bonus_persisted_and_offline_banner": true,
+  "offline_and_provider_failure_skip": true,
+  "reward_interrupted_offline_no_grant": true,
+  "english_no_js_errors": true
+}
