@@ -1,0 +1,129 @@
+{
+  "count": 400,
+  "solvable": 400,
+  "distinctWithinModes": true,
+  "nondecreasing": true,
+  "exact": 300,
+  "summary": [
+    {
+      "mode": "CLASSIC",
+      "first": 3,
+      "last": 18,
+      "exact": 50,
+      "mean": 10.62,
+      "maxAdjacentIncrease": 2,
+      "bandMeans": [
+        6.7,
+        8.9,
+        10.5,
+        12.3,
+        14.7
+      ]
+    },
+    {
+      "mode": "DUAL",
+      "first": 9,
+      "last": 31,
+      "exact": 50,
+      "mean": 18.34,
+      "maxAdjacentIncrease": 5,
+      "bandMeans": [
+        12.5,
+        16.4,
+        18.3,
+        20.3,
+        24.2
+      ]
+    },
+    {
+      "mode": "SWITCH",
+      "first": 8,
+      "last": 30,
+      "exact": 50,
+      "mean": 18.02,
+      "maxAdjacentIncrease": 4,
+      "bandMeans": [
+        12.6,
+        15.9,
+        17.7,
+        20,
+        23.9
+      ]
+    },
+    {
+      "mode": "FUSION",
+      "first": 15,
+      "last": 42,
+      "exact": 50,
+      "mean": 27.74,
+      "maxAdjacentIncrease": 5,
+      "bandMeans": [
+        20.9,
+        24.7,
+        27.9,
+        30.3,
+        34.9
+      ]
+    },
+    {
+      "mode": "SHIFT",
+      "first": 8,
+      "last": 21,
+      "exact": 0,
+      "mean": 14.52,
+      "maxAdjacentIncrease": 1,
+      "bandMeans": [
+        10.4,
+        12.6,
+        14.6,
+        16.4,
+        18.6
+      ]
+    },
+    {
+      "mode": "CAPACITY",
+      "first": 3,
+      "last": 19,
+      "exact": 50,
+      "mean": 9.94,
+      "maxAdjacentIncrease": 3,
+      "bandMeans": [
+        4.5,
+        7.7,
+        8.7,
+        11.5,
+        17.3
+      ]
+    },
+    {
+      "mode": "DIODE",
+      "first": 10,
+      "last": 33,
+      "exact": 50,
+      "mean": 20.62,
+      "maxAdjacentIncrease": 3,
+      "bandMeans": [
+        14.6,
+        18,
+        20.3,
+        23,
+        27.2
+      ]
+    },
+    {
+      "mode": "MASTER",
+      "first": 21,
+      "last": 50,
+      "exact": 0,
+      "mean": 35.24,
+      "maxAdjacentIncrease": 5,
+      "bandMeans": [
+        28.3,
+        32.8,
+        35.2,
+        37.6,
+        42.3
+      ]
+    }
+  ]
+}

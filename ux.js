@@ -1,5 +1,8 @@
 (()=>{'use strict';const $=id=>document.getElementById(id),key='circuit-shift-language-v1';let lang=(navigator.language||'ja').startsWith('ja')?'ja':'en';try{const l=localStorage.getItem(key);if(['ja','en'].includes(l))lang=l}catch(e){}
-const pairs=`広告テストグループ：|Ad test group: 
+const pairs=`保存データを読み込めません。既存データを保護しています。データを削除せず、開発者にご相談ください。|Unable to load save data. Existing data is protected. Please contact the developer without deleting it.
+進捗を保存できません。既存データを保護しています。|Unable to save progress. Existing data is protected.
+3×3〜5×5・電力配分|3×3–5×5 · Capacity
+広告テストグループ：|Ad test group: 
 模擬広告のみ・外部送信なし|Mock ads only · no external transmission
 模擬バナー広告|Mock banner ad
 テスト広告|Test ad

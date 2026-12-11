@@ -21,9 +21,9 @@ with sync_playwright() as pw:
  result['legacy_records_theme_and_beta_removal']=True
  # Unlock all via seeded existing star records; no modifications to engine.
  page.close();page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)));old['records']={f'{m}:{i}':{'stars':3,'best':30} for m in range(8) for i in range(1,51)};old['themeName']='ORIGINAL';load({P:json.dumps(old)})
- page.screenshot(path=str(root.parent/'denki_v076_home_preview.png'))
- click('#choose-stage');assert page.locator('#stage-modes button span:not(.mode-icon)').all_text_contents()==modes;page.screenshot(path=str(root.parent/'denki_v076_modes_preview.png'));click('#select-home')
- click('#show-themes');page.screenshot(path=str(root.parent/'denki_v076_themes_preview.png'),full_page=True)
+ page.screenshot(path=str(root.parent/'denki_v077_home_preview.png'))
+ click('#choose-stage');assert page.locator('#stage-modes button span:not(.mode-icon)').all_text_contents()==modes;page.screenshot(path=str(root.parent/'denki_v077_modes_preview.png'));click('#select-home')
+ click('#show-themes');page.screenshot(path=str(root.parent/'denki_v077_themes_preview.png'),full_page=True)
  layouts=[]
  for id,name in zip(ids,names):
   if page.locator(f'[data-theme="{id}"]').count()>1: pass
@@ -33,7 +33,7 @@ with sync_playwright() as pw:
   click('#themes-home');click('#choose-stage');page.locator('#stage-modes button').nth(5).evaluate('(e)=>e.click()');click('#next-page');click('[data-stage="50"]');assert page.locator('#capacity div').count()==3
   for w,h in [(375,667),(402,874)]:
    page.set_viewport_size({'width':w,'height':h});page.wait_for_timeout(70);pos=page.evaluate('()=>({bottom:document.querySelector("#tutorial-toggle").getBoundingClientRect().bottom,width:document.documentElement.scrollWidth})');assert pos['bottom']<=h and pos['width']<=w,(id,pos);layouts.append([id,w,h])
-  if id in ['ORIGINAL','NEON','GOLD']:page.screenshot(path=str(root.parent/f'denki_v076_{id.lower()}_preview.png'))
+  if id in ['ORIGINAL','NEON','GOLD']:page.screenshot(path=str(root.parent/f'denki_v077_{id.lower()}_preview.png'))
   click('#game-home');click('#show-themes')
  result['themes']=len(ids);result['layout_cases']=layouts
  click('#themes-home');click('#settings-toggle');page.locator('#language-setting').select_option('en');click('#settings-close');click('#choose-stage');assert page.locator('#stage-modes button span:not(.mode-icon)').all_text_contents()==['CLASSIC','DUAL','SWITCH','FUSION','SHIFT','CAPACITY','DIODE','MASTER'];click('#select-home');click('#show-themes');assert page.locator('.theme-card strong').all_text_contents()==['Washi','Aizome','Sakura','Matcha','Sumi','Momiji','Yuki','Fuji','Yozakura','Kinpaku'];result['english_names']=True;assert not errors,errors

@@ -1,4 +1,4 @@
-# でんきむすび Ver.0.7.6 — Advertising Optimization Update
+# でんきむすび Ver.0.7.7 — Release Candidate
 
 Ver.0.7.4のミニマルUI、Ver.0.7.5の広告・報酬・固定400問・8モード・通常10テーマ・30実績を維持した、広告体験検証用のPWA。実広告・収益・決済・外部分析・外部への通信は追加しない。広告素材はローカルの自作模擬表示で、広告クリック・外部リンク・動画ファイルなし。
 
@@ -23,9 +23,17 @@ Ver.0.7.4のミニマルUI、Ver.0.7.5の広告・報酬・固定400問・8モ�
 - 保存キー維持。読み取れないJSON・不正なトップレベル形式を上書きしない保護を追加。広告カウント・報酬の書込失敗時は変更をロールバックし、進捗保存失敗時は全画面広告をスキップ。全種類の破損や端末削除、複数タブ競合からの復旧を保証するものではない。
 
 ## 更新方法
-main から `development/v0.7.6` を作成し、ZIP内フォルダの中身をアップロード（新規 ad-dev.js を含む）。Commit: `Update to Denki Musubi Ver.0.7.6 - Advertising Optimization`。PR base main / compare development/v0.7.6 → 差分確認 → マージ → ActionsのPages成功を確認。公開URLは同じ。ホームの「最新版に更新」を押し設定でVER 0.7.6を確認。アプリ削除・Safariデータ消去はしない。
+main から `development/v0.7.7` を作成し、ZIP内フォルダの中身をアップロード（既存・追加の全ファイルを含む）。Commit: `Update to Denki Musubi Ver.0.7.7 - Release Candidate`。PR base main / compare development/v0.7.7 → 差分確認 → マージ → ActionsのPages成功を確認。公開URLは同じ。ホームの「最新版に更新」を押し設定でVER 0.7.7を確認。アプリ削除・Safariデータ消去はしない。
 
 ## 今回の検証
 - Node: engine 2000生成、固定400問、デイリー360問、CAPACITY追加300生成、実績30・通常10テーマ、通常テーマ配色、広告条件。計3060問（CAPACITY固定50問は重複計上しない）。
 - Chromium: ads-browser / migration076-browser / minimal-browser / dev076-browser / ux-browser / themes-browser を実行し合格。旧版実コードで生成した固定・デイリー・エンドレス・記録・設定の保存値と、模擬広告報酬データの移行を比較。新テストでは開発者画面の隔離、広告中ページ終了・再読込、報酬中断、進捗書込失敗、破損JSON保護を確認。インライン化・模擬localStorage・仮想時計で検証。
 - 実URL・Service Worker更新試験は ERR_BLOCKED_BY_ADMINISTRATOR で未確認。iPhone/Androidの実機、機内モードでのPWA起動、実際のユーザー評価は未確認。旧UIの総合ブラウザ3本（browser-test.py/campaign-browser.py/rewards-browser.py）は未実施。GitHub公開版は未変更。過去の075移行および竹林配色結果は参考用として保持、今回再実行していない。
+
+## 0.7.7 追加変更
+- 問題・ゲームコア・広告条件・通常テーマ・アイコンは不変。400問は同一モード内の回転・鏡映重複なし、全問解答手順成立、手数指標は非減少。300問は厳密最少手数、SHIFT/MASTER計100問は参考手数。人間の体感難易度は未評価。全問の一覧は tests/stage-quality-077.csv、集計は tests/quality077-results.json。
+- 盤面DOM一括更新、タイルSVGの再利用、同一描画内の重複状態判定削減。通常起動では開発者用モジュールを読み込まない。実機起動速度は未測定。合成ブラウザの連続リセット比較は参考値。
+- 操作ラベル・容量表示の文字を拡大し、異常パネルの破線とキーボードフォーカスを追加。保存データの構造異常時は上書きせず、ホームで警告。自動修復や端末間復元は未対応。
+- 7画面サイズ × 8モード（ステージ50）× 日英2言語で112件の主要操作領域を確認。アクセシビリティの実ユーザー評価・全機種・全翻訳文の人手レビューは未実施。
+- 正式アプリ化準備: docs/NATIVE-PREP.md と tools/export-native-web.cjs。ネイティブビルド未実施。
+- ユーザーテスト: docs/USER-TEST.md と tools/create-surveys.gs。Google Apps Scriptの構文確認済み、Googleアカウントでの実行・公開は未実施。
