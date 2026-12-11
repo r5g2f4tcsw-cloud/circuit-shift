@@ -1,6 +1,6 @@
 {
   "groupDefault": true,
-  "grace": true,
+  "noGrace": true,
   "clearThreshold": true,
   "cooldown": true,
   "capAndJSTReset": true,
