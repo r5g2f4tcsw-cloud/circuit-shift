@@ -1,18 +1,23 @@
 {
-  "version": "0.7.6",
-  "byte_identical_to_075": [
-    "engine.js",
-    "capacity.js",
-    "stages.js",
-    "rewards.js",
-    "icon.svg",
-    "icon-180.png",
-    "icon-192.png",
-    "icon-512.png",
-    "icon-1024.png",
-    "manifest.webmanifest"
-  ],
-  "sw_precache_exists": true,
-  "ad_dev_precached": true,
-  "standalone_scripts_inlined": true
+  "baseline": "0.7.6",
+  "target": "0.7.7",
+  "unchanged_files": {
+    "engine.js": true,
+    "capacity.js": true,
+    "stages.js": true,
+    "rewards.js": true,
+    "ads.js": true,
+    "ad-dev.js": true,
+    "manifest.webmanifest": true,
+    "icon.svg": true,
+    "icon-180.png": true,
+    "icon-192.png": true,
+    "icon-512.png": true,
+    "icon-1024.png": true
+  },
+  "all_fixed_stage_ids_preserved": true,
+  "manifest_identity_preserved": true,
+  "native_export_web_assets_only": true,
+  "google_forms_syntax_checked": true,
+  "google_forms_execution": "not_run"
 }
