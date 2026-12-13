@@ -1,0 +1,21 @@
+{
+  "dailyDays": 120,
+  "puzzles": 360,
+  "allSolvable": true,
+  "deterministic": true,
+  "modeCounts": [
+    60,
+    31,
+    30,
+    60,
+    29,
+    60,
+    30,
+    60
+  ],
+  "jstBoundary": true,
+  "dateValidation": true,
+  "streak": true,
+  "achievements": 30,
+  "themes": 10
+}
