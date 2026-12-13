@@ -99,6 +99,25 @@ function paintHints(){
  $('hint-info').hidden=ad.group!=='B';
  button.classList.toggle('needs-refill',metered&&!left);
 }
+// Use the completed touch directly. Keep click for mouse and keyboard.
+const hintButton=$('hint');
+let hintTouch=null;
+hintButton.addEventListener('touchstart',event=>{
+ const touch=event.changedTouches[0];
+ hintTouch=event.touches.length===1?{id:touch.identifier,x:touch.clientX,y:touch.clientY}:null;
+},{passive:true});
+hintButton.addEventListener('touchcancel',()=>{hintTouch=null;});
+hintButton.addEventListener('touchend',event=>{
+ const start=hintTouch;
+ hintTouch=null;
+ if(!start||event.touches.length||!event.cancelable)return;
+ const touch=Array.from(event.changedTouches).find(item=>item.identifier===start.id);
+ if(!touch||Math.hypot(touch.clientX-start.x,touch.clientY-start.y)>12)return;
+ const bounds=hintButton.getBoundingClientRect();
+ if(touch.clientX<bounds.left||touch.clientX>bounds.right||touch.clientY<bounds.top||touch.clientY>bounds.bottom)return;
+ event.preventDefault();
+ void requestHint();
+},{passive:false});
 async function requestHint(){
  if(adBusy||screen!=='game'||!p||C.status(p,s).win||guided())return;
  const paid=meteredHints();
