@@ -1,0 +1,11 @@
+{
+  "groupDefault": true,
+  "noGrace": true,
+  "clearThreshold": true,
+  "cooldown": true,
+  "capAndJSTReset": true,
+  "offline": true,
+  "reload": true,
+  "trialExpiry": true,
+  "bonusPermanent": true
+}

@@ -153,6 +153,16 @@ JST / 0:00 更新|JST / resets at 00:00
 ↶ 1手戻す|↶ Undo
 リセット|Reset
 ヒント|Hint
+5回目のヒントで全画面広告が開きます。5秒視聴して受け取ると5回分回復。中断したら「回復」から再視聴できます。|The fifth hint opens a full-screen ad. Watch for 5 seconds and claim 5 hints. If interrupted, tap Refill to try again.
+ヒント ∞|Hint ∞
+回復 0/5|Refill 0/5
+ヒントを5回分回復|Refill 5 hints
+ヒントを受け取る|Claim hints
+ヒント 1/5|Hint 1/5
+ヒント 2/5|Hint 2/5
+ヒント 3/5|Hint 3/5
+ヒント 4/5|Hint 4/5
+ヒント 5/5|Hint 5/5
 手数|Moves
 通電|Power
 モード|Mode
@@ -190,6 +200,7 @@ B 電力|B power
 モード内難易度：|Tier: 
 難易度目安：|Difficulty: 
 最少手数：|Optimal: 
+★3の目安：|3-star target: 
 参考手数：|Target: 
 電源|Source
 装置|Device

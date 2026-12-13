@@ -1,0 +1,13 @@
+Ver.0.7.9 / 2026-12-12
+Node.js 24 / 模擬DOM。実機、実ブラウザ未検証。
+{ steps: 13328, cleared: 400, stars: 1200 }
+{
+  unchanged: 350,
+  lower: 50,
+  retainedSlot: true,
+  retainedAwards: true,
+  dailyMean: 53.20821917808219
+}
+
+OK - mock DOM: 8 guides, A/B, repeat, 5th ad, cancel, reload, retry, reward, shared wallet, offline, write failures
+デイリー1095問、エンドレス2400問の解答再生成功。
