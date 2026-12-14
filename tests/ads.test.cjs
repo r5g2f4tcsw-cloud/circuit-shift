@@ -1,1 +1,31 @@
-const assert=require('node:assert/strict'),D=require('../ads.js');let time=Date.parse('2026-12-10T00:00:00Z'),online=true,store={};const storage={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v};const create=group=>D.create({storage,group,now:()=>time,online:()=>online});let a=create();assert.equal(a.group,'A');a.clear();a.play(2000);assert.equal(a.snapshot().clears,0);assert(!a.eligible());a=create('B');for(let i=0;i<9;i++)a.clear();assert(!a.eligible());a.clear();assert(a.eligible());assert(a.begin());assert(!a.begin());for(let i=0;i<10;i++)a.clear();time+=299999;assert(!a.eligible());time++;online=false;assert(!a.eligible());online=true;assert(a.eligible());assert(a.begin());for(let j=0;j<3;j++){for(let i=0;i<10;i++)a.clear();time+=300000;assert(a.begin());}for(let i=0;i<10;i++)a.clear();time+=300000;assert(!a.eligible());assert.equal(a.snapshot().count,5);a=create();assert.equal(a.group,'B');assert(!a.eligible());time+=86400000;assert(a.eligible());assert(a.begin());assert.equal(a.snapshot().count,1);assert(a.grantTrial('GOLD','ORIGINAL'));assert(a.trialActive('GOLD'));time+=86399999;assert(a.trialActive('GOLD'));time++;assert(!a.trialActive('GOLD'));assert.equal(a.previous(),'ORIGINAL');assert(a.grantBonus());a=create('A');assert(a.hasBonus());assert(!a.enabled());assert(!a.grantTrial('FUJI','ORIGINAL'));assert(a.hasBonus());assert.equal(a.snapshot().playMs,0);console.log(JSON.stringify({groupDefault:true,noGrace:true,clearThreshold:true,cooldown:true,capAndJSTReset:true,offline:true,reload:true,trialExpiry:true,bonusPermanent:true},null,2));
+const assert=require('node:assert/strict')
+const Ads=require('../ads.js')
+const data={}
+const storage={getItem:k=>data[k]??null,setItem:(k,v)=>{data[k]=v}}
+let now=Date.parse('2026-12-14T01:00:00Z')
+const create=()=>Ads.create({storage,group:'B',now:()=>now})
+let ad=create()
+ad.play(299999)
+assert(!ad.eligible())
+ad=create()
+ad.play(1)
+assert(ad.begin())
+assert.equal(ad.snapshot().playMs,0)
+for(let i=0;i<12;i++){
+ for(let j=0;j<9;j++)ad.clear()
+ assert(!ad.eligible())
+ ad.clear()
+ assert(ad.begin())
+ assert(!ad.eligible())
+}
+assert.equal(ad.snapshot().count,13)
+ad.play(500000)
+ad.clear()
+assert(ad.begin())
+assert.equal(ad.snapshot().clears,0)
+assert(ad.grantTrial('GOLD','ORIGINAL'))
+now+=86400000
+assert(!ad.trialActive('GOLD'))
+assert(ad.grantBonus())
+assert(create().hasBonus())
+console.log('10 clears OR 5 minutes, persisted timer, no daily cap, trials and bonus OK')

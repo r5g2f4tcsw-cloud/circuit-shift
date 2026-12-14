@@ -1,5 +1,25 @@
 (()=>{'use strict';const $=id=>document.getElementById(id),key='circuit-shift-language-v1';let lang=(navigator.language||'ja').startsWith('ja')?'ja':'en';try{const l=localStorage.getItem(key);if(['ja','en'].includes(l))lang=l}catch(e){}
-const pairs=`保存データを読み込めません。既存データを保護しています。データを削除せず、開発者にご相談ください。|Unable to load save data. Existing data is protected. Please contact the developer without deleting it.
+const pairs=`れんどう|Linked
+同じ番号が連動|Linked numbers
+同じ番号が一緒に回転|Matching numbers turn together
+同じ番号が一緒に回転。↶は左回転、1+2は両方に連動。|Matching numbers turn together. ↶ turns left. 1+2 links both groups.
+れんどうの仕組み|Linked tiles
+番号を押すと同じ番号が全部回ります。↶だけ左回転。1+2を押すと両組が動き、1+2自身は2回転します。|Tap a number to turn its group. ↶ turns left. Tap 1+2 to turn both groups and the shared tile twice.
+同じ番号の連動と容量に注意。|Watch matching numbers and capacity.
+スワイプで移動。Sで切替。同じ番号は一緒に回転し、↶は左回転。1+2は両組に連動。色と容量も合わせます。|Swipe to slide. Tap S to switch. Numbers turn together, ↶ turns left and 1+2 links both groups. Match colors and capacity.
+電気を分けよう|Share the power
+A 5/2 は上限2に対して3オーバー。Bに3余っていれば、◇3の向きと上下のSを切り替えてBへ。A 2/2、B 3/3なら成功！|A 5/2 is 3 over. If B has room for 3, turn ◇3 toward B and switch both S tiles. Aim for A 2/2 and B 3/3.
+ガイドを再開|Resume guide
+点線の空きマスへスワイプ|Swipe into the dotted space
+タップで同じ番号が一緒に回転|Tap to turn matching numbers
+Sをタップして分岐を切り替え|Tap S to switch paths
+黄色のマスをタップして右に90°回転|Tap yellow to turn 90° right
+Aは2まで。3の装置をBに移そう|A holds 2. Move 3 to B
+◇3をタップして下向きにしよう|Tap ◇3 to point down
+BのSを押して3を受け持とう|Tap B’s S to supply 3
+黄色をタップ。AとBは別々につなぐ|Tap yellow. Keep A and B apart
+黄色をタップ。色ごとに配線しよう|Tap yellow. Match the colors
+保存データを読み込めません。既存データを保護しています。データを削除せず、開発者にご相談ください。|Unable to load save data. Existing data is protected. Please contact the developer without deleting it.
 進捗を保存できません。既存データを保護しています。|Unable to save progress. Existing data is protected.
 3×3〜5×5・電力配分|3×3–5×5 · Capacity
 広告テストグループ：|Ad test group: 
@@ -185,7 +205,7 @@ A/Bを分離・Sで切替|Separate A/B · switch with S
 ↻ タップ：回転|↻ Tap: rotate
 ⇄ スワイプ：移動|⇄ Swipe: move
 隅に矢印があるパネルを点線の空きマスへ。PCはマウスでドラッグ、キーボードは矢印キー。|Swipe a marked tile into the empty cell. Drag with a mouse or use arrow keys.
-⚡ 電源 · S 切替 · → 一方通行 · ◇ 共用装置|⚡ Source · S Switch · → Diode · ◇ Shared sink
+⚡ 電源 · S 切替 · ① 連動 · ◇ 共用装置|⚡ Source · S Switch · ① Linked · ◇ Shared sink
 A 電力|A power
 B 電力|B power
 未通電|Unpowered
@@ -236,7 +256,7 @@ AとBの回路を分けながら、Sで経路を選びます。|Keep A and B sep
 矢印付きパネルは一方向にだけ通電します。電源から装置に向けて矢印を合わせましょう。|Arrow tiles allow power in one direction only. Point them from source to device.
 応用：全ギミック|Master: all mechanics
 回転・スワイプ・切替・一方通行を組み合わせ、色と容量の条件も満たします。|Combine rotation, sliding, switches and diodes while satisfying color and capacity constraints.
-電源は固定。通常のパネルはタップで90°回転（形状が変わらない回転は省略）。Sは経路を切り替えます。矢印付きパネルは矢印の向きにのみ通電。SHIFT・MASTERではタップで回転、空きマスに隣接するパネルを空きマス方向へスワイプすると移動します。PCではマウスでドラッグ、キーボードではパネルにフォーカスして矢印キーで移動できます。黒い壁は移動できません。◇は隣接経路のどの電源でも受電可能。数字は供給量・消費量を示し、容量超過はクリア不可。すべての配線が接続され、全装置に正しい電力が届き、未通電・ショート・容量超過がないとクリア。固定盤面の最少手数は探索で証明できた場合のみ表示。移動モードは既知の解答手順による参考手数です。|Sources are fixed. Tap to rotate 90° (equivalent orientations are skipped). S switches routes. Diodes pass power only in the arrow direction. SHIFT and MASTER: swipe an adjacent tile into the empty cell; on desktop, drag or use arrow keys with a tile focused. Walls cannot move. ◇ accepts any adjacent source. Numbers indicate supply/demand. Connect every wire and correctly power every device without shorts or overloads. Optimal moves are shown only when proven; slide modes show a known solution target.
+電源は固定。通常のパネルはタップで90°回転（形状が変わらない回転は省略）。Sは経路を切り替えます。同じ番号は一緒に回転。SHIFT・MASTERではタップで回転、空きマスに隣接するパネルを空きマス方向へスワイプすると移動します。PCではマウスでドラッグ、キーボードではパネルにフォーカスして矢印キーで移動できます。黒い壁は移動できません。◇は隣接経路のどの電源でも受電可能。数字は供給量・消費量を示し、容量超過はクリア不可。すべての配線が接続され、全装置に正しい電力が届き、未通電・ショート・容量超過がないとクリア。固定盤面の最少手数は探索で証明できた場合のみ表示。移動モードは既知の解答手順による参考手数です。|Sources are fixed. Tap to rotate 90° (equivalent orientations are skipped). S switches routes. Matching numbers turn together. SHIFT and MASTER: swipe an adjacent tile into the empty cell; on desktop, drag or use arrow keys with a tile focused. Walls cannot move. ◇ accepts any adjacent source. Numbers indicate supply/demand. Connect every wire and correctly power every device without shorts or overloads. Optimal moves are shown only when proven; slide modes show a known solution target.
 クリアすると次の問題が解放されます。全8モードは最初から選択可能。各モード内で手数の目安が段階的に増えます（10問ごとにBeginner / Easy / Normal / Hard / Expert）。移動モードの星は参考手数による評価です。|Clear a stage to unlock the next. All eight modes are available from the start. Target moves increase across five tiers. Slide-mode stars use reference targets.
 記録はこの端末内のみ。総手数・プレイ日数はVer.0.5以降の操作を集計します。|Records are stored on this device. Moves and play days count activity since v0.5.
 日本時間の同じ日付には共通の3問。過去の日付も挑戦可能。連続記録が途切れても獲得済みの報酬は失われません。|Three shared puzzles per JST date. Replay past days. Earned rewards remain even if a streak ends.

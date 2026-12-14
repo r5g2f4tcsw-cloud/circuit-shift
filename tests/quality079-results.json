@@ -3,7 +3,7 @@
   "solvable": 400,
   "distinctWithinModes": true,
   "nondecreasing": true,
-  "exact": 300,
+  "exact": 250,
   "summary": [
     {
       "mode": "CLASSIC",
@@ -96,33 +96,33 @@
       ]
     },
     {
-      "mode": "DIODE",
-      "first": 10,
-      "last": 89,
-      "exact": 50,
-      "mean": 36.48,
-      "maxAdjacentIncrease": 17,
+      "mode": "LINK",
+      "first": 4,
+      "last": 62,
+      "exact": 0,
+      "mean": 26.7,
+      "maxAdjacentIncrease": 7,
       "bandMeans": [
-        16,
-        25.8,
-        34,
-        44.9,
-        61.7
+        10.2,
+        17.4,
+        25.3,
+        34.9,
+        45.7
       ]
     },
     {
       "mode": "MASTER",
-      "first": 21,
-      "last": 110,
+      "first": 11,
+      "last": 77,
       "exact": 0,
-      "mean": 61.02,
-      "maxAdjacentIncrease": 13,
+      "mean": 37.1,
+      "maxAdjacentIncrease": 8,
       "bandMeans": [
-        30.4,
-        46.2,
-        57.8,
-        78.1,
-        92.6
+        20.6,
+        30.7,
+        33.4,
+        43.9,
+        56.9
       ]
     }
   ]

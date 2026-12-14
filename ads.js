@@ -1,24 +1,29 @@
 /* Denki Musubi v0.7.6 — local mock ads only. No network or SDK. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.DenkiAds=api;})(globalThis,()=>{
 'use strict';
-const KEY='denki-musubi-ads-v1', CONFIG=Object.freeze({clears:10,intervalMs:300000,cap:5,interstitialMs:5000,rewardMs:30000,trialMs:86400000});
+const KEY='denki-musubi-ads-v1', CONFIG=Object.freeze({clears:10,intervalMs:300000,cap:Infinity,interstitialMs:5000,rewardMs:30000,trialMs:86400000});
 const day=now=>new Date(now+32400000).toISOString().slice(0,10);
 const bonus=Object.freeze({name:'BAMBOO_BONUS',label:'竹林',english:'Bamboo',bg:'#142D29',panel:'#203D35',tile:'#2C4940',board:'#142D29',line:'#789786',a:'#E8DAAB',b:'#9DD5CC',c:'#F1AF83',idle:'#B0BDB3',text:'#F4F3DE',muted:'#C3D3C5',amber:'#F5CB75',fault:'#FF9CA3',light:false,need:'広告限定テーマ'});
 function create({storage,now=Date.now,online=()=>true,group,defaultGroup='A'}={}){
  let saved,storageSafe=true;try{const raw=storage.getItem(KEY);saved=JSON.parse(raw);if(raw!=null&&(!saved||typeof saved!=='object'||Array.isArray(saved)))storageSafe=false;}catch(e){storageSafe=false;}const n=(v)=>Number.isFinite(v)&&v>=0?v:0;
- const state={group:['A','B'].includes(group)?group:['A','B'].includes(saved?.group)?saved.group:defaultGroup,playMs:n(saved?.playMs),clears:n(saved?.clears),last:n(saved?.last),day:typeof saved?.day==='string'?saved.day:'',count:n(saved?.count),trial:saved?.trial&&typeof saved.trial.theme==='string'&&Number.isFinite(saved.trial.until)?saved.trial:null,bonus:saved?.bonus===true};
+ const state={group:['A','B'].includes(group)?group:['A','B'].includes(saved?.group)?saved.group:defaultGroup,playMs:saved?.timer792?n(saved.playMs):0,timer792:true,clears:n(saved?.clears),last:n(saved?.last),day:typeof saved?.day==='string'?saved.day:'',count:n(saved?.count),trial:saved?.trial&&typeof saved.trial.theme==='string'&&Number.isFinite(saved.trial.until)?saved.trial:null,bonus:saved?.bonus===true};
  const persist=()=>{if(!storageSafe)return false;try{storage.setItem(KEY,JSON.stringify(state));return true;}catch(e){return false;}};
  function roll(){const d=day(now());if(state.day!==d){state.day=d;state.count=0;persist();}}
  function enabled(){return storageSafe&&state.group==='B'&&online();}
- function eligible(){roll();return enabled()&&state.clears>=CONFIG.clears&&state.count<CONFIG.cap&&(!state.last||now()-state.last>=CONFIG.intervalMs);}
+ function eligible(){roll();return enabled()&&(state.clears>=CONFIG.clears||state.playMs>=CONFIG.intervalMs);}
  function commit(patch){const before={...state};Object.assign(state,patch);if(persist())return true;Object.assign(state,before);return false;}
- function begin(){if(!eligible())return false;return commit({clears:0,last:now(),count:state.count+1});}
- function play(){/* legacy API retained; no initial grace period */}
+ function begin(){if(!eligible())return false;return commit({playMs:0,clears:0,last:now(),count:state.count+1});}
+ function play(ms){
+   if(state.group==='B'&&ms>0)commit({playMs:Math.min(CONFIG.intervalMs,state.playMs+ms)});
+ }
  function clear(){if(state.group==='B'){state.clears=Math.min(CONFIG.clears,state.clears+1);persist();}}
  function trialActive(theme){return state.trial?.theme===theme&&now()<state.trial.until;}
  function grantTrial(theme,previous){if(!enabled())return false;return commit({trial:{theme,previous,until:now()+CONFIG.trialMs}});}
  function grantBonus(){if(!enabled())return false;return commit({bonus:true});}
- function diagnose(){const count=state.day===day(now())?state.count:0;const waitMs=state.last?Math.max(0,CONFIG.intervalMs-(now()-state.last)):0;return {group:state.group,online:online(),clears:state.clears,count,waitMs,ready:enabled()&&state.clears>=CONFIG.clears&&count<CONFIG.cap&&!waitMs};}
+ function diagnose(){
+   return {group:state.group,online:online(),clears:state.clears,count:state.day===day(now())?state.count:0,
+     waitMs:Math.max(0,CONFIG.intervalMs-state.playMs),ready:eligible()};
+ }
  persist();return {diagnose,config:CONFIG,group:state.group,enabled,eligible,begin,play,clear,trialActive,grantTrial,grantBonus,hasBonus:()=>state.bonus,previous:()=>state.trial?.previous,snapshot:()=>({...state,trial:state.trial?{...state.trial}:null})};
 }
 /* Provider contract: show(kind,{onStart}) -> Promise<'completed'|'cancelled'|'failed'>.
