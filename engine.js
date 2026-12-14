@@ -8,7 +8,7 @@ const D=[[0,-1],[1,0],[0,1],[-1,0]], modes=[
  {name:'FUSION',n:5,colors:2,switches:3,diodes:0},
  {name:'SHIFT',n:3,colors:1,switches:0,diodes:0,slide:5},
  {name:'CAPACITY',n:4,colors:2,capacity:true,template:true},
- {name:'DIODE',n:4,colors:1,switches:0,diodes:3},
+ {name:'LINK',n:4,colors:1,switches:0,diodes:3},
  {name:'MASTER',n:5,colors:2,switches:2,diodes:2,slide:7,capacity:true}
 ];
 const rot=m=>((m<<1)&15)|(m>>3), bits=m=>D.map((_,d)=>d).filter(d=>m&(1<<d)), nb=(n,i,d)=>{const x=i%n+D[d][0],y=Math.floor(i/n)+D[d][1];return x>=0&&x<n&&y>=0&&y<n?y*n+x:-1}, opposite=d=>(d+2)%4;
@@ -49,7 +49,15 @@ function generate(mode,rng=Math.random,overrides=null){const cfg=overrides?{...m
  if(cfg.capacity){for(let c=1;c<=colors;c++){let sinks=specs.map((t,i)=>t.sink===c?i:-1).filter(i=>i>=0);for(let i of sinks)specs[i].demand=1+Math.floor(rng()*3);specs[roots[c-1]].capacity=sinks.reduce((sum,i)=>sum+specs[i].demand,0);specs[pick(sinks,rng)].sink=3;}}
  let pos=[],tiles=[];for(let i=0;i<N;i++){if(i===blank){pos.push(-1);continue;}pos.push(tiles.length);tiles.push(tile(masks[i],specs[i]));}let p={n,mode,tiles,target:{pos,ori:tiles.map(()=>0)}};if(!status(p,p.target).win)continue;return finish(p,rng,cfg);
 }throw Error('generation failed');}
-function act(p,s,a){if(!a||!Number.isInteger(a.i)||a.i<0||a.i>=s.pos.length)return null;const id=s.pos[a.i];if(id<0||p.tiles[id].source)return null;let out=clone(s);if(a.type==='rotate'){let len=p.tiles[id].opts.length;if(len<2)return null;out.ori[id]=(out.ori[id]+1)%len;}else if(a.type==='slide'){let blank=s.pos.indexOf(-1);if(blank<0||!D.some((_,d)=>nb(p.n,a.i,d)===blank))return null;[out.pos[a.i],out.pos[blank]]=[out.pos[blank],out.pos[a.i]];}else return null;return out;}
+function act(p,s,a){if(!a||!Number.isInteger(a.i)||a.i<0||a.i>=s.pos.length)return null;const id=s.pos[a.i];if(id<0||p.tiles[id].source)return null;let out=clone(s);if(a.type==='rotate'){let len=p.tiles[id].opts.length;if(len<2)return null;const tile=p.tiles[id];
+ if(tile.links){
+   for(const group of tile.links){
+     for(const member of p.groups[group]){
+       const step=p.tiles[member].reverse?3:1;
+       out.ori[member]=(out.ori[member]+step)%4;
+     }
+   }
+ }else out.ori[id]=(out.ori[id]+1)%len;}else if(a.type==='slide'){let blank=s.pos.indexOf(-1);if(blank<0||!D.some((_,d)=>nb(p.n,a.i,d)===blank))return null;[out.pos[a.i],out.pos[blank]]=[out.pos[blank],out.pos[a.i]];}else return null;return out;}
 // Exact minimum for fixed-position boards via constraint propagation + branch-and-bound.
 // Each rotation is a clockwise tap, switches toggle. All compatible alternatives are considered.
 function solveFixed(p,s,limit=50000){if(modes[p.mode].slide)return null;const N=s.pos.length,ids=s.pos,tiles=p.tiles,domains=ids.map((id,i)=>id<0?[]:tiles[id].opts.map((o,k)=>k).filter(k=>bits(tiles[id].opts[k].mask).every(d=>{let j=nb(p.n,i,d);return j>=0&&ids[j]>=0;})));let nodes=0,limited=false,best=null,bestCost=Infinity;const cost=(id,k)=>(k-s.ori[id]+tiles[id].opts.length)%tiles[id].opts.length;
@@ -60,7 +68,25 @@ function solveFixed(p,s,limit=50000){if(modes[p.mode].slide)return null;const N=
  dfs(domains);return {cost:bestCost,ori:best,exact:!limited,nodes};}
 function slideRoute(p,s,history){let path=[];const add=(a,b)=>{let last=path[path.length-1];if(last&&last[0]===b&&last[1]===a)path.pop();else path.push([a,b]);};for(let [a,b] of p.scramble)add(a,b);for(let h of history){if(h.a.type==='slide')add(h.a.i,h.before.pos.indexOf(-1));}return path.reverse().map(([a,b])=>({type:'slide',i:b}));}
 function rotationPlan(p,s,ori){let out=[];for(let i=0;i<s.pos.length;i++){let id=s.pos[i];if(id<0)continue;let len=p.tiles[id].opts.length,steps=(ori[id]-s.ori[id]+len)%len;for(let k=0;k<steps;k++)out.push({type:'rotate',i});}return out;}
-function solution(p,s,history=[],limit=50000){if(status(p,s).win)return {actions:[],exact:true,cost:0};if(!modes[p.mode].slide){let x=solveFixed(p,s,limit);let actions=rotationPlan(p,s,x.ori||p.target.ori);return {actions,exact:x.exact,cost:actions.length,nodes:x.nodes};}let moves=samePos(s.pos,p.target.pos)?[]:slideRoute(p,s,history),cur=clone(s);for(let a of moves){cur=act(p,cur,a);if(!cur)throw Error('invalid slide history');}if(!samePos(cur.pos,p.target.pos))throw Error('slide history not reversible');let actions=moves.concat(rotationPlan(p,cur,p.target.ori));return {actions,exact:false,cost:actions.length};}
+function linkedSolution(p,s,history){
+ const actions=samePos(s.pos,p.target.pos)?[]:slideRoute(p,s,history);
+ let current=s;
+ for(const move of actions)current=act(p,current,move);
+ // The first member is an independent clockwise control for each group.
+ // Shared tiles receive both contributions, even after sliding.
+ for(const [leader] of p.groups){
+   const tap={type:'rotate',i:current.pos.indexOf(leader)};
+   const steps=(4-current.ori[leader])%4;
+   for(let i=0;i<steps;i++){
+     current=act(p,current,tap);
+     actions.push(tap);
+   }
+ }
+ if(p.tiles.some((tile,i)=>tile.links&&current.ori[i]!==0))throw Error('Invalid link state');
+ actions.push(...rotationPlan(p,current,p.target.ori));
+ return {actions,cost:actions.length,exact:false};
+}
+function solution(p,s,history=[],limit=50000){if(p.groups&&!status(p,s).win)return linkedSolution(p,s,history);if(status(p,s).win)return {actions:[],exact:true,cost:0};if(!modes[p.mode].slide){let x=solveFixed(p,s,limit);let actions=rotationPlan(p,s,x.ori||p.target.ori);return {actions,exact:x.exact,cost:actions.length,nodes:x.nodes};}let moves=samePos(s.pos,p.target.pos)?[]:slideRoute(p,s,history),cur=clone(s);for(let a of moves){cur=act(p,cur,a);if(!cur)throw Error('invalid slide history');}if(!samePos(cur.pos,p.target.pos))throw Error('slide history not reversible');let actions=moves.concat(rotationPlan(p,cur,p.target.ori));return {actions,exact:false,cost:actions.length};}
 function difficulty(p,plan){const special=p.tiles.filter(t=>t.kind==='switch'||t.kind==='diode').length+(modes[p.mode].slide?2:0)+(modes[p.mode].capacity?2:0);let score=plan.cost+special*2+(p.n-3)*2;return score<=9?'初級':score<=20?'中級':score<=34?'上級':'達人';}
 return {D,modes,bits,nb,rot,clone,status,generate,act,solution,solveFixed,difficulty,tile,options,samePos};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=Circuit;

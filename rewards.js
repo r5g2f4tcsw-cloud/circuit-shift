@@ -8,18 +8,28 @@ const Rewards=(()=>{
  function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
  const pools=[[0,5],[1,2,4,6],[3,7]];
  const tiers=['初級','中級','上級'];
- function modeFor(day,i){return pools[i][hash('daily-v1-mode:'+day+':'+i)%pools[i].length];}
- function make(day,i,legacy=false,v2=false){const m=modeFor(day,i),r=rng(hash('daily-v1-board:'+day+':'+i));if(!legacy&&!v2&&i===2&&day>='2026-12-13'&&typeof Difficulty!=='undefined'){
-   // Stable daily seed. Avoid long 7x7 MASTER routes for the daily challenge.
-   let best=null,gap=Infinity;
-   for(let j=0;j<12;j++){
-     const p=Difficulty.make(m,m===7?1:2,r),cost=Circuit.solution(p,p.initial).cost;
-     if(cost>=40&&cost<=60)return p;
-     if(cost>0&&Math.abs(cost-50)<gap){best=p;gap=Math.abs(cost-50);}
+ function modeFor(day,i){return pools[i][hash('daily-792-mode:'+day+':'+i)%pools[i].length];}
+ function make(day,i){
+   const mode=modeFor(day,i);
+   const random=rng(hash('daily-792:'+day+':'+i));
+   let best,score=Infinity;
+   for(let j=0;j<24;j++){
+     let board;
+     if(mode===7)board=Difficulty.linked(mode,38,random);
+     else if(mode===6)board=Difficulty.linked(mode,12,random);
+     else if(mode===5)board=Capacity.make(random,2);
+     else if(mode===3)board=Difficulty.make(mode,2,random);
+     else board=Circuit.generate(mode,random);
+     const cost=Circuit.solution(board,board.initial).cost;
+     if(!cost)continue;
+     const [low,high]=[[4,10],[13,24],[40,60]][i];
+     if(cost>=low&&cost<=high)return board;
+     const distance=Math.abs(cost-(low+high)/2);
+     if(distance<score){best=board;score=distance;}
    }
-   if(best)return best;
+   if(!best)throw Error('Daily generation failed');
+   return best;
  }
- if(!legacy&&i===2&&day>='2026-12-12'&&typeof Difficulty!=='undefined')return Difficulty.make(m,3,r);const candidates=[];for(let k=0;k<5;k++){const p=m===5&&day>='2026-12-10'?Capacity.make(r,2):Circuit.generate(m,r),plan=Circuit.solution(p,p.initial);if(!Circuit.status(p,p.initial).win&&plan.actions.length)candidates.push({p,cost:plan.cost});}if(!candidates.length)throw Error('Daily generation failed');candidates.sort((a,b)=>a.cost-b.cost);return candidates[i===0?0:i===1?Math.floor(candidates.length/2):candidates.length-1].p;}
  const key=(day,i)=>day+':'+i;
  function complete(records,day){return [0,1,2].every(i=>!!records[key(day,i)]);}
  function totals(records,today=dateKey()){const dates=[...new Set(Object.keys(records).map(k=>k.slice(0,10)))].filter(d=>valid(d,today)&&complete(records,d));let d=dates.includes(today)?today:shift(today,-1),streak=0;while(dates.includes(d)){streak++;d=shift(d,-1);}return {days:dates.length,streak,dates};}
