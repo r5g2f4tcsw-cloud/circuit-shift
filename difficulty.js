@@ -42,7 +42,23 @@ const Difficulty=(()=>{
    }
    throw Error('Linked generation failed');
  }
- function random(m,tier,r=Math.random){if(m===6||m===7)return linked(m,[4,20,46][tier],r);if(tier===0)return m===5?Capacity.make(r,2+Math.floor(r()*4)):C.generate(m,r);return make(m,tier===1?1:3,r);}
- return {profiles,make,random,linked};
+ // Match stage 50's reference route without altering linked groups or slide positions.
+ function superEndless(r=Math.random){
+   for(let attempt=0;attempt<50;attempt++){
+     const p=linked(7,50,r);
+     let delta=77-C.solution(p,p.initial).cost;
+     const ids=p.tiles.map((_,i)=>i).filter(i=>!p.tiles[i].source&&!p.tiles[i].links&&p.tiles[i].opts.length>1);
+     while(delta&&ids.length){
+       const id=ids.splice(Math.floor(r()*ids.length),1)[0],len=p.tiles[id].opts.length;
+       const old=(len-p.initial.ori[id])%len, desired=Math.max(0,Math.min(len-1,old+delta));
+       p.initial.ori[id]=(len-desired)%len;
+       delta-=desired-old;
+     }
+     if(!delta&&C.solution(p,p.initial).cost===77){p.superEndless=true;return p;}
+   }
+   throw Error('Could not generate Super Endless board');
+ }
+ function random(m,tier,r=Math.random){if(m===7)return superEndless(r);if(m===6)return linked(m,[4,20,46][tier],r);if(tier===0)return m===5?Capacity.make(r,2+Math.floor(r()*4)):C.generate(m,r);return make(m,tier===1?1:3,r);}
+ return {profiles,make,random,linked,superEndless};
 })();
 if(typeof module!=='undefined')module.exports=Difficulty;

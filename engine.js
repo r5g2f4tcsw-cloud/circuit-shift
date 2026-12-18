@@ -9,7 +9,7 @@ const D=[[0,-1],[1,0],[0,1],[-1,0]], modes=[
  {name:'SHIFT',n:3,colors:1,switches:0,diodes:0,slide:5},
  {name:'CAPACITY',n:4,colors:2,capacity:true,template:true},
  {name:'LINK',n:4,colors:1,switches:0,diodes:3},
- {name:'MASTER',n:5,colors:2,switches:2,diodes:2,slide:7,capacity:true}
+ {name:'???',n:5,colors:2,switches:2,diodes:2,slide:7,capacity:true}
 ];
 const rot=m=>((m<<1)&15)|(m>>3), bits=m=>D.map((_,d)=>d).filter(d=>m&(1<<d)), nb=(n,i,d)=>{const x=i%n+D[d][0],y=Math.floor(i/n)+D[d][1];return x>=0&&x<n&&y>=0&&y<n?y*n+x:-1}, opposite=d=>(d+2)%4;
 const clone=s=>({pos:s.pos.slice(),ori:s.ori.slice()});
