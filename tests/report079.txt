@@ -1,7 +1,8 @@
-Ver.0.7.9.2 / 2026-12-14
+Ver.0.7.9.3 / 2026-12-14
 Node.js 24 / 模擬DOM。実機、実ブラウザ未検証。
 { steps: 11643, cleared: 400, stars: 1200 }
 300 preserved, 100 archived, daily history retained, help lock, linked moves and hints passed
 
-OK - mock DOM: 8 guides, A/B, repeat, 5th ad, cancel, reload, retry, reward, shared wallet, offline, write failures
-デイリー1095問、エンドレス2400問の解答再生成功。
+OK - mock DOM: 7 regular guides, A/B, repeat, 5th ad, cancel, reload, retry, reward, shared wallet, offline, write failures
+10 unlock boundaries, locked next, guide, 50 clears out of order, Super resume/advance, daily exclusions OK
+デイリー1095問、通常エンドレス2100問、スーパーエンドレス300問の解答再生成功。

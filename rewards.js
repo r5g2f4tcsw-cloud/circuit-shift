@@ -6,7 +6,7 @@ const Rewards=(()=>{
  const valid=(key,today=dateKey())=>typeof key==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(key)&&key>=START&&key<=today&&Number.isFinite(Date.parse(key))&&shift(key,0)===key;
  function hash(text){let v=2166136261;for(const c of text)v=Math.imul(v^c.charCodeAt(0),16777619);return v>>>0;}
  function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
- const pools=[[0,5],[1,2,4,6],[3,7]];
+ const pools=[[0,5],[1,2,4,6],[3]];
  const tiers=['初級','中級','上級'];
  function modeFor(day,i){return pools[i][hash('daily-792-mode:'+day+':'+i)%pools[i].length];}
  function make(day,i){
@@ -15,8 +15,7 @@ const Rewards=(()=>{
    let best,score=Infinity;
    for(let j=0;j<24;j++){
      let board;
-     if(mode===7)board=Difficulty.linked(mode,38,random);
-     else if(mode===6)board=Difficulty.linked(mode,12,random);
+     if(mode===6)board=Difficulty.linked(mode,12,random);
      else if(mode===5)board=Capacity.make(random,2);
      else if(mode===3)board=Difficulty.make(mode,2,random);
      else board=Circuit.generate(mode,random);
@@ -264,7 +263,7 @@ const Rewards=(()=>{
  add('moves100','ENGINEER','総操作100手',stats.moves||0,100);add('moves500','EXPERT HANDS','総操作500手',stats.moves||0,500);add('play3','REGULAR','3日プレイ',stats.days?.length||0,3);
  for(const n of [10,25,50,100,200,400])add('clear'+n,'CLEAR '+n,'固定ステージ'+n+'問クリア',cleared,n);
  for(const n of [30,60,120,300,1200])add('stars'+n,'STARS '+n,'固定ステージで星'+n+'個',stars,n);
- modes.forEach((m,i)=>add('mode'+i,m.name+' MASTER','このモードの固定50問クリア',Object.keys(records).filter(k=>k.startsWith(i+':')).length,50));
+ modes.forEach((m,i)=>add('mode'+i,i===7?'？？？ COMPLETE':m.name+' MASTER','このモードの固定50問クリア',Object.keys(records).filter(k=>k.startsWith(i+':')).length,50));
  for(const n of [1,3,7,14,30,100])add('daily'+n,'DAILY '+n,'デイリー'+n+'日分達成',days,n);
  return rows;}
  return {START,dateKey,shift,valid,tiers,modeFor,make,key,complete,totals,themes,available,achievements};
